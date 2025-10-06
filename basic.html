@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 Basics of Data Structures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+      border-bottom: 2px solid #6a11cb;
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+    .section-box {
+      background: #3b006e;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .section-box ul {
+      margin: 10px 0 0 20px;
+    }
+    .section-box li {
+      margin-bottom: 8px;
+      list-style: "👉 ";
+    }
+    .highlight {
+      background: #330066;
+      padding: 12px;
+      border-left: 5px solid #ff99ff;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-style: italic;
+    }
+    .table-style {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+      background: #3b006e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .table-style th, .table-style td {
+      border: 1px solid #d1b3ff;
+      padding: 12px 15px;
+      text-align: left;
+    }
+    .table-style th {
+      background: #5c0099;
+      color: #fff;
+    }
+    .table-style tr:nth-child(even) {
+      background: #330066;
+    }
+    .table-style tr:hover {
+      background: #4d0099;
+      transition: 0.3s;
+    }
+
+    .nav-btns {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+    .nav-btns a {
+      text-decoration: none;
+      color: #fff;
+      background: #6a11cb;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+    .nav-btns a:hover {
+      background: #2575fc;
+    }
+  </style>
+</head>
+<body>
+  <header>📘 Basics of Data Structures</header>
+
+  <div class="container">
+    <h2>Definition</h2>
+    <div class="section-box">
+      <p>A data structure is a special way to store and organize data in computer memory. 
+         It ensures that data can be accessed, used, and managed efficiently.</p>
+    </div>
+
+    <h2>Why We Need It</h2>
+    <div class="section-box">
+      <ul>
+        <li>Keeps data organized → Without structure, data is scattered and hard to manage.</li>
+        <li>Faster operations → Searching, adding, or deleting becomes quick.</li>
+        <li>Saves time and effort → Both for the programmer and the computer.</li>
+      </ul>
+      <div class="highlight">📌 Example: Searching for a contact in your phone. Without proper structure, it would take forever. With a structured contact list, it’s instant.</div>
+    </div>
+
+    <h2>Everyday Example</h2>
+    <div class="section-box">
+      <p>📚 If books in your school bag are thrown randomly → you waste time searching.</p>
+      <p>✅ If arranged subject-wise → you find them instantly.</p>
+      <p><b>Computers face the same problem with data, and data structures solve it.</b></p>
+    </div>
+
+    <h2>Benefits of Data Structures</h2>
+    <table class="table-style">
+      <thead>
+        <tr>
+          <th>Benefit</th>
+          <th>Why It Matters</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Handle large data</td>
+          <td>Manage millions of records in banking, Google, or WhatsApp.</td>
+        </tr>
+        <tr>
+          <td>Foundation of apps</td>
+          <td>Social media, e-commerce, and operating systems all depend on them.</td>
+        </tr>
+        <tr>
+          <td>Save memory</td>
+          <td>Right structures avoid duplication and waste.</td>
+        </tr>
+        <tr>
+          <td>Problem-solving</td>
+          <td>Different problems need different data structures.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Examples in Problem Solving</h2>
+    <table class="table-style">
+      <thead>
+        <tr>
+          <th>Data Structure</th>
+          <th>Real-World Analogy</th>
+          <th>Uses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stack</td>
+          <td>📚 Pile of books (last in, first out)</td>
+          <td>Undo/Redo in editors</td>
+        </tr>
+        <tr>
+          <td>Queue</td>
+          <td>🎟️ Ticket counter line (first in, first out)</td>
+          <td>Printers, CPU task scheduling</td>
+        </tr>
+        <tr>
+          <td>Graph</td>
+          <td>🗺️ Cities on a map (connections)</td>
+          <td>Google Maps, social networks</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Real-Life Uses</h2>
+    <table class="table-style">
+      <thead>
+        <tr>
+          <th>Application</th>
+          <th>Data Structure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Search</td>
+          <td>Trees, Hash Tables</td>
+        </tr>
+        <tr>
+          <td>WhatsApp</td>
+          <td>Queues, Databases</td>
+        </tr>
+        <tr>
+          <td>Banking</td>
+          <td>Linked Lists, Databases</td>
+        </tr>
+        <tr>
+          <td>Online Shopping</td>
+          <td>Arrays, Graphs</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why Students Should Learn</h2>
+    <div class="section-box">
+      <ul>
+        <li>Improves logic → Teaches step-by-step problem-solving.</li>
+        <li>Builds coding confidence → Helps write cleaner and efficient programs.</li>
+        <li>Prepares for algorithms → Most algorithms are built on data structures.</li>
+        <li>Placements and interviews → Companies always test DSA.</li>
+      </ul>
+    </div>
+
+    
+    <div class="nav-btns">
+      <a href="types.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

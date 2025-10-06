@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⏱️ Time Complexity of Hash Table</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #bb99ff;
+      padding: 10px;
+      text-align: center;
+      font-size: 15px;
+    }
+    th {
+      background-color: #5c0099;
+      color: #fff;
+    }
+    td {
+      background-color: #3a006b;
+      color: #f5f5f5;
+    }
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>⏱️ Time Complexity of Hash Table</header>
+  <div class="container">
+
+    <h2>Best and Average Case: O(1) - Constant Time</h2>
+    <p>
+      In a typical scenario, a well-designed hash function distributes keys evenly across the array.  
+      This means search, insert, and delete operations can all be done in <b>constant time</b>.
+    </p>
+    <p><b>What it means:</b> The time it takes for an operation is independent of the number of elements (<code>n</code>).  
+      Finding an element in a table with 10 million entries takes almost the same time as with 10 entries.
+    </p>
+    <p class="analogy">
+      Analogy: Imagine each person has their own locker 🔑. No matter how many people are in the school, you can directly go to your locker in one step.
+    </p>
+
+    <h2>Worst Case: O(n) - Linear Time</h2>
+    <p>
+      The worst case occurs when all keys hash to the same index, leading to a <b>collision overload</b>.  
+      In such a case, all elements may end up in one bucket (like a linked list), and searching requires scanning all <code>n</code> items.
+    </p>
+    <p><b>What causes it:</b> Poorly designed hash functions or unlucky input data distribution.</p>
+    <p class="analogy">
+      Analogy: Imagine if the entire school had only one locker 😅. Everyone’s books would be stuffed into it, and you’d have to search through everything to find yours.
+    </p>
+    <p>
+      Thankfully, modern hash functions and resizing strategies make this worst-case scenario extremely rare in practice.
+    </p>
+
+    <h2>Summary Table</h2>
+    <table>
+      <tr>
+        <th>Operation</th>
+        <th>Average Case</th>
+        <th>Worst Case</th>
+      </tr>
+      <tr>
+        <td>Search</td>
+        <td>O(1)</td>
+        <td>O(n)</td>
+      </tr>
+      <tr>
+        <td>Insertion</td>
+        <td>O(1)</td>
+        <td>O(n)</td>
+      </tr>
+      <tr>
+        <td>Deletion</td>
+        <td>O(1)</td>
+        <td>O(n)</td>
+      </tr>
+    </table>
+
+    <div class="navigation">
+      <a href="adv-hash.html">⬅ Backs</a>
+      <a href="colliison-hash.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

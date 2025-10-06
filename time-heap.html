@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Heap Time Complexity</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol { margin-left: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #7a00cc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #5c0099;
+      color: #fff;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover { background: #7a00cc; }
+  </style>
+</head>
+<body>
+  <header>🔗 Heap Time Complexity</header>
+  <div class="container">
+    <h2>Introduction</h2>
+    <p>The time complexity of a heap's main operations depends on its structure as a complete binary tree. Operations like insertion and deletion take O(log n), while peeking at the root takes O(1). Building a heap from an array of elements is more efficient at O(n).</p>
+
+    <h2>Time Complexity of Core Operations</h2>
+    <p>The efficiency comes from the heap being a complete binary tree. The height of the tree is always logarithmic relative to the number of nodes (n).</p>
+
+    <h3>1. insert() - O(log n)</h3>
+    <p>Add the element to the end (O(1)), then bubble it up (heapify-up) to maintain the heap property. In the worst case, the element travels from the bottom to the root. Height of the tree = log n → O(log n).</p>
+
+    <h3>2. delete() / extract_max / extract_min - O(log n)</h3>
+    <p>Swap root with the last element, remove it, then bubble down (heapify-down) the new root. The path from root to leaf = log n → O(log n).</p>
+
+    <h3>3. peek() / get_max / get_min - O(1)</h3>
+    <p>The root always holds the maximum (Max-Heap) or minimum (Min-Heap). Accessing it is constant time → O(1).</p>
+
+    <h3>4. build_heap() - O(n)</h3>
+    <p>Instead of inserting elements one by one (O(n log n)), a special algorithm starts from the last non-leaf node and heapifies down. This builds the heap in linear time → O(n).</p>
+
+    <h2>Summary Table</h2>
+    <table>
+      <tr>
+        <th>Operation</th>
+        <th>Time Complexity</th>
+      </tr>
+      <tr>
+        <td>Insertion</td>
+        <td>O(log n)</td>
+      </tr>
+      <tr>
+        <td>Deletion</td>
+        <td>O(log n)</td>
+      </tr>
+      <tr>
+        <td>Peek</td>
+        <td>O(1)</td>
+      </tr>
+      <tr>
+        <td>Build Heap</td>
+        <td>O(n)</td>
+      </tr>
+    </table>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="prop-heap.html">⬅ back</a>
+      <a href="application-heap.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

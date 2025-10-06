@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⭐ Types of Pointers</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>⭐ Types of Pointers</header>
+  <div class="container">
+    <h2>Introduction</h2>
+    <p>Pointers in C and C++ come in many forms, each serving a specific purpose in memory management and program execution. Below are the main types of pointers:</p>
+
+    <h2>Types of Pointers</h2>
+    <ul>
+      <li><b>Null Pointer:</b> Points to nothing (address <code>0</code>).</li>
+      <li><b>Void Pointer:</b> A generic pointer that can hold the address of any data type.</li>
+      <li><b>Wild Pointer:</b> An uninitialized pointer that points to a random memory location.</li>
+      <li><b>Dangling Pointer:</b> Points to memory that has already been freed or deleted.</li>
+      <li><b>Complex Pointer:</b> A pointer that involves multiple levels of indirection or complex declarations.</li>
+      <li><b>Near Pointer:</b> In older 16-bit systems, it stores a 16-bit address (current segment only).</li>
+      <li><b>Far Pointer:</b> Stores a 32-bit address that can access memory outside the current segment.</li>
+      <li><b>Huge Pointer:</b> Similar to far pointer but allows arithmetic across segment boundaries.</li>
+      <li><b>Integer Pointer:</b> A pointer that specifically points to an integer value.</li>
+      <li><b>Array Pointer:</b> Points to the first element of an array.</li>
+      <li><b>Structure Pointer:</b> Points to a structure and helps access its members efficiently.</li>
+      <li><b>Function Pointer:</b> Stores the address of a function and allows calling it dynamically.</li>
+      <li><b>Double Pointer:</b> A pointer to another pointer (e.g., <code>int **ptr</code>).</li>
+    </ul>
+
+    <p class="analogy">Think of pointers as different kinds of signboards 🪧. Some clearly show the way (integer pointer), some are blank (null pointer), and some can change direction dynamically (function pointer).</p>
+
+  
+    <div class="navigation">
+      <a href="adv&dis-pointers.html">⬅ Back </a>
+      <a href="null -pointer.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

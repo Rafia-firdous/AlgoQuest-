@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📌 Pointers in C++</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📌 Pointers in C++</header>
+  <div class="container">
+
+    <h2>Understanding Pointers</h2>
+    <p>
+      Implementing a pointer involves three basic steps: declaring the pointer, assigning it a memory address, and dereferencing it to access the value at that address.
+    </p>
+    <h3>1. Declaration</h3>
+    <p>
+      You declare a pointer with an asterisk (*) between the data type and the variable name.
+    </p>
+    <pre>
+int* ptr;
+    </pre>
+
+    <h3>2. Assignment</h3>
+    <p>
+      You assign it the memory address of another variable using the address-of operator (&).
+    </p>
+    <pre>
+ptr = &myVariable;
+    </pre>
+
+    <h3>3. Dereferencing</h3>
+    <p>
+      You access the value at the stored address using the asterisk (*) again, known as the dereference operator.
+    </p>
+    <pre>
+value = *ptr;
+    </pre>
+
+    <h2>C++ Example</h2>
+    <pre>
+#include &lt;iostream&gt;
+
+int main() {
+    int number = 50;       // A regular integer variable
+
+    int* ptr;              // 1. Declare a pointer
+    ptr = &number;          // 2. Assign address of 'number'
+
+    std::cout &lt;&lt; "Original value of number: " &lt;&lt; number &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Address stored in ptr:    " &lt;&lt; ptr &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "Value via pointer (*ptr): " &lt;&lt; *ptr &lt;&lt; std::endl;
+
+    *ptr = 100;            // Change value using pointer
+
+    std::cout &lt;&lt; "New value of number:      " &lt;&lt; number &lt;&lt; std::endl;
+
+    return 0;
+}
+    </pre>
+
+    <h2>Output</h2>
+    <pre>
+Original value of number: 50
+Address stored in ptr:    0x7ffee1234abc   // Address may vary
+Value via pointer (*ptr): 50
+New value of number:      100
+    </pre>
+    <p class="analogy">
+      Using a pointer is like having a remote control for the variable—you can see its address and even change its value from a distance. 🎛️
+    </p>
+
+    <div class="navigation">
+      <a href="double -pointer.html">⬅ Back</a>
+      <a href="quiz-pointer.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

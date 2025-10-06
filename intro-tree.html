@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Introduction to Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Introduction to Tree</header>
+  <div class="container">
+
+    <h2>What is a Tree in DSA?</h2>
+    <p>
+      In Data Structures and Algorithms (DSA), a <b>tree</b> is a popular non-linear data structure used to store data hierarchically. 
+      Unlike linear structures like arrays or linked lists that store data sequentially, trees represent relationships like a 
+      <b>family tree</b> or a <b>file system</b>. 🌳
+    </p>
+
+    <h2>Key Terminology</h2>
+    <p class="analogy">Think of a tree like an upside-down family tree:</p>
+    <ul>
+      <li><b>Node:</b> Each element in the tree. It contains the data and can be linked to other nodes.</li>
+      <li><b>Root:</b> The topmost node of the tree (like the first ancestor). A tree has only one root.</li>
+      <li><b>Edge:</b> The link or connection between two nodes.</li>
+      <li><b>Parent:</b> A node that has at least one node below it.</li>
+      <li><b>Child:</b> A node that comes from a parent node.</li>
+      <li><b>Leaf:</b> A node with no children (the end of a branch).</li>
+      <li><b>Subtree:</b> A smaller tree within the larger tree, starting from a child node.</li>
+      <li><b>Height:</b> The length of the longest path from the root to a leaf node.</li>
+    </ul>
+
+    <h2>Why Use Trees?</h2>
+    <p>Trees are fundamental in computer science for several reasons:</p>
+    <ol>
+      <li><b>Hierarchical Data:</b> Perfect for representing data with a natural hierarchy, like file directories, organizational charts, or the DOM in HTML.</li>
+      <li><b>Efficient Searching:</b> Certain trees like <b>Binary Search Trees (BSTs)</b> allow very fast searching, insertion, and deletion (often faster than arrays).</li>
+      <li><b>Sorting:</b> Tree traversal algorithms can be used to sort data efficiently.</li>
+    </ol>
+
+   
+    <div class="navigation">
+     
+      <a href="tree struct.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

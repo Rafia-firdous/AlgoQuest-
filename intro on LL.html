@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Introduction to Linked List</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Introduction to Linked List</header>
+
+  <div class="container">
+    <h2>What is a Linked List?</h2>
+    <p>
+      A linked list is a flexible data structure that stores items in a sequence, much like an array. 
+      However, instead of storing elements next to each other in memory, it connects them using pointers,
+      like a chain of treasure hunt clues. ⛓️
+    </p>
+
+    <h2>What is a Node in a Linked List?</h2>
+    <p>
+      The fundamental building block of a linked list is the <b>Node</b>. A node is a small container that holds:
+    </p>
+    <ul>
+      <li><b>Data:</b> The actual value you want to store (e.g., <code>12</code> or <code>"Alice"</code>). 📦</li>
+      <li><b>Next:</b> A pointer that points to the next node in the sequence. 👉</li>
+    </ul>
+    <p class="analogy">
+      Think of each node as a clue in a treasure hunt. It tells you the treasure (data) and the location of the next clue (next).
+    </p>
+
+    <h2>Introduction to the Linked List Structure</h2>
+    <p>
+      A linked list is a chain of nodes. It has a starting point and an ending point:
+    </p>
+    <ul>
+      <li><b>Head:</b> Marks the beginning of the list. If the head is <code>null</code>, the list is empty.</li>
+      <li><b>Null Pointer:</b> The last node doesn’t point anywhere. Its <code>next</code> is set to null.</li>
+    </ul>
+    <p class="analogy">
+      You start at the head, follow the next pointer from node to node, and stop when you reach null. 🏁
+    </p>
+
+    <h2>Why Do We Need a Linked List?</h2>
+    <ol>
+      <li>
+        <b>Dynamic Size:</b>  
+        Arrays have a fixed size (like an egg carton).  
+        Linked lists can grow or shrink as needed (like adding/removing train coaches 🚂).
+      </li>
+      <li>
+        <b>Efficient Insertion and Deletion:</b>  
+        Arrays require shifting elements (O(n)).  
+        Linked lists only change a couple of pointers (O(1)).
+      </li>
+    </ol>
+
+    <h2>How to Declare a Linked List</h2>
+    <p>First, you define a Node structure and then create a head pointer.</p>
+
+    <h3>Step 1: Define the Node Structure</h3>
+    <pre>
+// C++ Example: Blueprint of a Node
+class Node {
+public:
+    int data;     // The data the node holds
+    Node* next;   // A pointer to the next Node
+};
+    </pre>
+
+    <h3>Step 2: Declare the Head Pointer</h3>
+    <pre>
+// An empty list is just a head pointer set to null
+Node* head = nullptr; 
+    </pre>
+
+    <h2>Example: Creating a Small Linked List</h2>
+    <p>Manually creating a list with three nodes (10 → 20 → 30):</p>
+    <pre>
+// 1. Empty list
+Node* head = nullptr;
+
+// 2. First node
+Node* node1 = new Node();
+node1->data = 10;
+node1->next = nullptr;
+head = node1;
+
+// 3. Second node
+Node* node2 = new Node();
+node2->data = 20;
+node2->next = nullptr;
+node1->next = node2;
+
+// 4. Third node
+Node* node3 = new Node();
+node3->data = 30;
+node3->next = nullptr;
+node2->next = node3;
+
+// Now: head -> [10] -> [20] -> [30] -> null
+    </pre>
+
+   
+    <div class="navigation">
+      <a href="singly.html">Next ➡ Singly Linked List</a>
+    </div>
+  </div>
+</body>
+</html>

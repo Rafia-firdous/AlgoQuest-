@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌲 Full Binary Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌲 Full Binary Tree</header>
+  <div class="container">
+    <h2>What is a Full Binary Tree?</h2>
+    <p>
+      A <b>full binary tree</b> is a type of binary tree where every node has either 
+      <b>zero</b> or <b>exactly two children</b>.  
+    </p>
+
+    <h2>The One Simple Rule</h2>
+    <p>
+      The defining characteristic of a full binary tree is that <b>no node</b> can have only one child.  
+      If a node has a child, it must have two. If it doesn’t, it must have none (making it a leaf node). 🌿
+    </p>
+
+    <p class="analogy">
+      Think of it like a path in a maze: at every intersection, the path either <b>stops completely</b> or <b>splits into two</b>.  
+      There are no single-lane turn-offs. 🌀
+    </p>
+
+    <h2>Key Characteristics</h2>
+    <ul>
+      <li>A full binary tree is not necessarily <b>complete</b> or <b>perfect</b>—it can be unbalanced.</li>
+      <li>The number of <b>leaf nodes</b> is always <b>one more</b> than the number of internal nodes.</li>
+    </ul>
+
+    <h2>Example</h2>
+    <pre>
+          1
+        /   \
+       2     3
+      / \   / \
+     4   5  6  7
+        /
+       8
+
+    // Node 2 has two children ✅
+    // Node 3 has two children ✅
+    // Node 5 has only one child ❌ → not a full binary tree
+    </pre>
+
+   
+    <div class="navigation">
+      <a href="perfect-Btree.html">⬅ Introduction</a>
+      <a href="complete-Btree.html">Complete Binary Tree ➡</a>
+    </div>
+  </div>
+</body>
+</html>

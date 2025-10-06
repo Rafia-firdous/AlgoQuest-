@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Hamiltonian Graph</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Hamiltonian Graph</header>
+  <div class="container">
+    <h2>What is a Hamiltonian Graph?</h2>
+    <p>A Hamiltonian graph is a graph that contains a Hamiltonian cycle. The core idea is visiting every vertex exactly once. 🔄</p>
+
+    <h2>Key Concepts</h2>
+    <ul>
+      <li><b>Hamiltonian Path:</b> A path that visits every vertex exactly once. It doesn't need to return to the start. Think of it as an open tour. 🛤️</li>
+      <li><b>Hamiltonian Cycle (Circuit):</b> A Hamiltonian path that starts and ends at the same vertex, forming a complete loop. The graph is considered Hamiltonian if it has such a cycle. 🔁</li>
+    </ul>
+
+    <h2>In Short</h2>
+    <ul>
+      <li><b>Path:</b> Visits every vertex once.</li>
+      <li><b>Cycle:</b> Visits every vertex once and returns to the starting vertex.</li>
+    </ul>
+
+    <h2>Example</h2>
+    <p>Consider a graph with vertices A, B, C, D, E:</p>
+    <ul>
+      <li><b>Hamiltonian Path:</b> A → B → C → D → E (visits each vertex once).</li>
+      <li><b>Hamiltonian Cycle:</b> A → B → C → D → E → A (visits each vertex once and returns to start).</li>
+    </ul>
+
+    <h2>Important Notes</h2>
+    <ul>
+      <li><b>Complexity:</b> Finding a Hamiltonian cycle is NP-complete. There is no known efficient algorithm for all graphs. ⏳</li>
+      <li><b>Real-World Example:</b> The "Traveling Salesman Problem" — visiting a list of cities exactly once and returning home with minimum distance. 🌍</li>
+    </ul>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="directed-graph.html">⬅ Back</a>
+      <a href="time-graph.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

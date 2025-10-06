@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📘 DSA Tree Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .card h3 {
+      color: #b8f0ff;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+    .options input { margin-right: 10px; }
+    .options label:hover { background: #6a11cb; }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { background: #2575fc; }
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct { background: #2e7d32 !important; color: white; }
+    .wrong   { background: #c62828 !important; color: white; }
+    .note { color: #d0d0d0; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>📘 DSA Tree Quiz</header>
+
+  <div class="container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#2575fc;">Reset Quiz</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="note">Tip: After submission, correct options are highlighted in green and any wrong choices you made are highlighted in red.</div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "What is a tree in data structures?", options: ["A linear structure", "A hierarchical structure", "A graph with cycles", "A linked list"], ans: 1 },
+      { q: "What is the topmost node of a tree called?", options: ["Root", "Leaf", "Parent", "Child"], ans: 0 },
+      { q: "A node with no children is called:", options: ["Root", "Leaf", "Parent", "Subtree"], ans: 1 },
+      { q: "In a binary tree, each node can have at most:", options: ["1 child", "2 children", "3 children", "Unlimited children"], ans: 1 },
+      { q: "The height of a tree with only one node is:", options: ["0", "1", "-1", "Infinite"], ans: 0 },
+      { q: "Which traversal method gives sorted order for a Binary Search Tree (BST)?", options: ["Preorder", "Postorder", "Inorder", "Level-order"], ans: 2 },
+      { q: "The maximum number of nodes in a binary tree of height h is:", options: ["2^h - 1", "2h - 1", "h^2", "h log h"], ans: 0 },
+      { q: "What is the time complexity of searching in a balanced BST?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], ans: 1 },
+      { q: "A full binary tree is one in which:", options: ["Every node has exactly 2 children or none", "All nodes have 2 children", "All levels are completely filled", "None of the above"], ans: 0 },
+      { q: "Which traversal uses a queue?", options: ["Preorder", "Inorder", "Level-order", "Postorder"], ans: 2 },
+      { q: "Minimum number of nodes in a binary tree of height h is:", options: ["h", "h + 1", "2h + 1", "2^h - 1"], ans: 1 },
+      { q: "In an AVL tree, the balance factor of every node must be:", options: ["–2, –1, 0, 1, 2", "–1, 0, 1", "0 only", "None of these"], ans: 1 },
+      { q: "Which rotation is performed when a node is inserted in the left subtree of the right child in an AVL tree?", options: ["LL Rotation", "RR Rotation", "LR Rotation", "RL Rotation"], ans: 3 },
+      { q: "What is the time complexity of inserting a node in a red-black tree?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 1 },
+      { q: "Which of the following trees is used in databases for indexing due to efficient disk access?", options: ["Binary Search Tree", "AVL Tree", "B-Tree", "Red-Black Tree"], ans: 2 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    function createQuizUI() {
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>Q${index + 1}. ${item.q}</h3>`;
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        item.options.forEach((opt, i) => {
+          const inputId = `q${index}_opt${i}`;
+          optionsDiv.innerHTML += `<label for="${inputId}"><input id="${inputId}" type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        card.appendChild(optionsDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    createQuizUI();
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const opts = document.getElementsByName("q" + index);
+        opts.forEach((opt, i) => {
+          const parent = opt.parentElement;
+          parent.classList.remove("correct", "wrong");
+          if (i === item.ans) parent.classList.add("correct");
+          if (opt.checked && i !== item.ans) parent.classList.add("wrong");
+        });
+        const userSelection = document.querySelector(`input[name="q${index}"]:checked`);
+        if (userSelection && parseInt(userSelection.value, 10) === item.ans) score++;
+      });
+
+      document.getElementById("result").innerHTML = `<h2>Your Score: ${score} / ${questions.length}</h2>`;
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+      document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.getElementById("result").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

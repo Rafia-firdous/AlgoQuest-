@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Introduction to Heap</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul { margin-left: 20px; }
+    ol { margin-left: 20px; }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover { background: #7a00cc; }
+  </style>
+</head>
+<body>
+  <header>🔗 Introduction to Heap</header>
+  <div class="container">
+    <h2>What is a Heap?</h2>
+    <p>
+      A heap is a special tree-based data structure that satisfies the <b>"heap property"</b>, making it perfect for quickly finding the maximum or minimum element. 
+    </p>
+
+    <p class="analogy">
+      Think of a heap like a company's organizational chart. The CEO at the top is the highest-ranking person (the maximum). Each manager is higher-ranking than their direct reports, but a manager in one department isn't necessarily ranked higher or lower than a manager in another department. 🏢
+    </p>
+
+    <h2>The Two Main Rules of a Heap</h2>
+    <p>For a data structure to be a heap, it must follow two strict rules:</p>
+
+    <ul>
+      <li>
+        <b>The Heap Property:</b> This rule defines the relationship between a parent node and its children. There are two types:
+        <ul>
+          <li><b>Max-Heap:</b> The value of each parent node is greater than or equal to the values of its children. The largest element is always at the root. 👑</li>
+          <li><b>Min-Heap:</b> The value of each parent node is less than or equal to the values of its children. The smallest element is always at the root. 🌱</li>
+        </ul>
+      </li>
+
+      <li>
+        <b>The Shape Property (Complete Binary Tree):</b> A heap must be a complete binary tree. This means:
+        <ul>
+          <li>All levels of the tree are completely filled, except possibly the last one.</li>
+          <li>The last level is filled from left to right, with no gaps.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="operation-heap.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

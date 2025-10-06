@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❌ Null Pointer in C++</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>❌ Null Pointer in C++</header>
+  <div class="container">
+
+    <h2>What is a Null Pointer?</h2>
+    <p>
+      A <b>null pointer</b> is a special pointer value that doesn’t point to any valid memory location.
+      It acts as a safe placeholder, clearly signaling:
+    </p>
+    <ul>
+      <li>"This pointer isn’t ready yet."</li>
+      <li>"A search operation found nothing."</li>
+      <li>"This is the end of a list."</li>
+    </ul>
+
+    <p class="analogy">
+      A null pointer is like a <b>TV remote with no batteries</b>. 📺  
+      The remote (the pointer variable) exists, but it’s in a safe, “not working” state.  
+      You can’t change the channel (access data) with it, but at least it’s safer than
+      a wild pointer randomly controlling your neighbor’s TV!
+    </p>
+
+    <h2>Why Do We Use Null Pointers?</h2>
+    <ol>
+      <li><b>Safety:</b> Prevents accidental access to random memory.</li>
+      <li><b>Signals emptiness:</b> Used to show an empty list or failed search.</li>
+      <li><b>Clear intention:</b> Shows that a pointer has not been assigned yet.</li>
+    </ol>
+
+    <h2>Checking for Null Pointers</h2>
+    <p>
+      You should <b>always check</b> if a pointer is null before using it.  
+      This avoids runtime crashes caused by invalid memory access.
+    </p>
+
+    <h3>Example in C++</h3>
+    <pre>
+// Null Pointer Example in C++
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // Create a pointer and set it to null (nullptr in modern C++).
+    int* ptr = nullptr;
+
+    // Before using the pointer, check if it's valid.
+    if (ptr != nullptr) {
+        cout &lt;&lt; "The value is: " &lt;&lt; *ptr &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "The pointer is null and can't be used!" &lt;&lt; endl;
+    }
+
+    return 0;
+}
+    </pre>
+
+    <h3>Output:</h3>
+    <pre>
+The pointer is null and can't be used!
+    </pre>
+
+    <p class="analogy">
+      ✅ This simple check prevents the program from trying to access a memory
+      location that doesn’t exist, which would otherwise cause a crash.
+    </p>
+
+    
+    <div class="navigation">
+      <a href="types-pointers.html">⬅ Back</a>
+      <a href="void-pointer.html">Next  ➡</a>
+    </div>
+  </div>
+</body>
+</html>

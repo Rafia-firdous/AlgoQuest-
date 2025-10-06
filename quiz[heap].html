@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📘 DSA Heap Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .card h3 {
+      color: #b8f0ff;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+    .options input { margin-right: 10px; }
+    .options label:hover { background: #6a11cb; }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { background: #2575fc; }
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct { background: #2e7d32 !important; color: white; }
+    .wrong   { background: #c62828 !important; color: white; }
+    .note { color: #d0d0d0; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>📘 DSA Heap Quiz</header>
+
+  <div class="container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#2575fc;">Reset Quiz</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="note">Tip: After submission, correct options are highlighted in green and any wrong choices you made are highlighted in red.</div>
+  </div>
+
+  <script>
+    const questions = [
+      // Easy 1-5
+      { q: "What is a heap?", options: ["A linear data structure", "A complete binary tree satisfying heap property", "A graph with cycles", "A linked list"], ans: 1 },
+      { q: "In a max-heap, the value of each node is:", options: ["Less than its children", "Greater than or equal to its children", "Random", "Equal to its children"], ans: 1 },
+      { q: "Which data structure is used to implement a heap efficiently?", options: ["Array", "Linked list", "Stack", "Queue"], ans: 0 },
+      { q: "The root of a min-heap contains:", options: ["Maximum value", "Minimum value", "Average value", "Random value"], ans: 1 },
+      { q: "In a complete binary tree of height h, the maximum number of nodes is:", options: ["2^h", "2^h - 1", "h^2", "h"], ans: 1 },
+
+      // Medium 6-10
+      { q: "What is the time complexity of inserting an element into a heap of n elements?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 1 },
+      { q: "What is the time complexity of deleting the root node from a heap of n elements?", options: ["O(n)", "O(log n)", "O(1)", "O(n log n)"], ans: 1 },
+      { q: "Which operation is required to maintain heap property after insertion?", options: ["Heapify-down", "Heapify-up", "Merge", "Sort"], ans: 1 },
+      { q: "A heap is typically used to implement which data structure?", options: ["Stack", "Priority Queue", "Linked List", "Binary Search Tree"], ans: 1 },
+      { q: "Which traversal can give the sorted order of elements in a heap?", options: ["Inorder", "Level-order", "Repeatedly extract max/min", "Preorder"], ans: 2 },
+
+      // Hard 11-15
+      { q: "Heap sort has a time complexity of:", options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"], ans: 1 },
+      { q: "What is the maximum number of swaps needed to insert a new element in a heap of height h?", options: ["h", "2h", "log log n", "n"], ans: 0 },
+      { q: "Which type of heap is used in Dijkstra’s shortest path algorithm for efficiency?", options: ["Min-heap", "Max-heap", "Fibonacci heap", "Stack"], ans: 0 },
+      { q: "In a heap represented as an array, if a node is at index i, its left child is at index:", options: ["2i", "2i + 1", "i/2", "2i - 1"], ans: 0 },
+      { q: "A min-heap with n elements is used to merge k sorted lists. The time complexity is:", options: ["O(n log k)", "O(nk)", "O(k log n)", "O(n log n)"], ans: 0 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    function createQuizUI() {
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>Q${index + 1}. ${item.q}</h3>`;
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        item.options.forEach((opt, i) => {
+          const inputId = `q${index}_opt${i}`;
+          optionsDiv.innerHTML += `<label for="${inputId}"><input id="${inputId}" type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        card.appendChild(optionsDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    createQuizUI();
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const opts = document.getElementsByName("q" + index);
+        opts.forEach((opt, i) => {
+          const parent = opt.parentElement;
+          parent.classList.remove("correct", "wrong");
+          if (i === item.ans) parent.classList.add("correct");
+          if (opt.checked && i !== item.ans) parent.classList.add("wrong");
+        });
+        const userSelection = document.querySelector(`input[name="q${index}"]:checked`);
+        if (userSelection && parseInt(userSelection.value, 10) === item.ans) score++;
+      });
+      document.getElementById("result").innerHTML = `<h2>Your Score: ${score} / ${questions.length}</h2>`;
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+      document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.getElementById("result").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

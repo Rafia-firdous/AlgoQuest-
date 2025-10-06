@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-box">
+    <img src="quiz images/new acc signing page.png" class="auth-illustration" alt="Register">
+
+    <h2>Create New Account</h2>
+    <p class="subtitle">Already registered? <a href="index.html">Login</a></p>
+
+    <form id="registerForm">
+      <div class="input-field">
+        <i class="icon">👤</i>
+        <input type="text" id="registerName" placeholder="Full Name" required>
+      </div>
+
+      <div class="input-field">
+        <i class="icon">📧</i>
+        <input type="email" id="registerEmail" placeholder="Email" required>
+      </div>
+
+      <div class="input-field">
+        <i class="icon">🔒</i>
+        <input type="password" id="registerPassword" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="btn-gradient">Sign Up</button>
+      <p id="registerMessage" class="form-message"></p>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

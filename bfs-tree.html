@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌊 BFS Traversal</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌊 BFS Traversal</header>
+  <div class="container">
+
+    <h2>What is BFS (Breadth-First Search)?</h2>
+    <p>BFS is a tree traversal method that explores a tree level by level. It visits all nodes at the current depth before moving on to the next level. This method uses a <b>queue</b> to track which node to visit next (FIFO order).</p>
+    <p class="analogy">Think of it like ripples spreading in a pond: you explore all nodes close to the center first, then move outward. 🌊</p>
+
+    <h2>The Rule: Level by Level</h2>
+    <ol>
+      <li>Add the root node to the queue.</li>
+      <li>While the queue is not empty:
+        <ol type="a">
+          <li>Remove the node from the front of the queue and visit it.</li>
+          <li>Add all of its children (left to right) to the back of the queue.</li>
+        </ol>
+      </li>
+      <li>Repeat until the queue is empty.</li>
+    </ol>
+
+    <h2>Example Walkthrough</h2>
+    <p>Traverse the following tree using BFS:</p>
+    <pre>
+        10
+       /  \
+      5    15
+     / \   / \
+    2   8 12 20
+    </pre>
+
+    <ol>
+      <li>Queue: [ ] → Add root (10)</li>
+      <li>Queue: [10] → Dequeue 10, visit it, add children (5, 15)</li>
+      <li>Queue: [5, 15] → Dequeue 5, visit it, add children (2, 8)</li>
+      <li>Queue: [15, 2, 8] → Dequeue 15, visit it, add children (12, 20)</li>
+      <li>Queue: [2, 8, 12, 20] → Dequeue 2, visit it (no children)</li>
+      <li>Queue: [8, 12, 20] → Dequeue 8, visit it (no children)</li>
+      <li>Queue: [12, 20] → Dequeue 12, visit it (no children)</li>
+      <li>Queue: [20] → Dequeue 20, visit it (no children)</li>
+      <li>Queue: [ ] → traversal complete</li>
+    </ol>
+
+    <h2>Final Result</h2>
+    <p>Traversal sequence: <b>10, 5, 15, 2, 8, 12, 20</b></p>
+
+   
+    <div class="navigation">
+      <a href="pre-order-tree.html">⬅ back</a>
+      <a href="B-tree.html">Next ➡</a>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 DSA Pointer Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .card h3 {
+      color: #00c6ff;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .options label:hover {
+      background: #6a11cb;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 15px 10px 15px 0;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2575fc;
+    }
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct {
+      background: #2e7d32 !important;
+      color: white;
+    }
+    .wrong {
+      background: #c62828 !important;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>📘 DSA Pointer Quiz</header>
+
+<div class="container">
+  <form id="quizForm"></form>
+  <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+  <button type="button" onclick="resetQuiz()">Reset Quiz</button>
+  <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+  // Easy (1-5)
+  {q:"What is a pointer in C/C++?", options:["Stores data directly","Stores address of variable","A function","A type of array"], ans:1},
+  {q:"Which operator is used to get the address of a variable?", options:["*","&","->","%"], ans:1},
+  {q:"Which operator accesses the value stored at the pointer address?", options:["&","*","->","%"], ans:1},
+  {q:"What will the following print?\nint x=10; int *p=&x; printf(\"%d\", *p);", options:["Address of x","10","Garbage","Compilation error"], ans:1},
+  {q:"A pointer not assigned any address is called:", options:["Wild pointer","Null pointer","Dangling pointer","Void pointer"], ans:0},
+
+  // Medium (6-10)
+  {q:"Output of:\nint x=5; int *p=&x; *p=20; printf(\"%d\",x);", options:["5","20","Garbage","Compilation error"], ans:1},
+  {q:"Which is a null pointer?", options:["int *p=0;","int *p=5;","int *p;","int *p=&x;"], ans:0},
+  {q:"What is a dangling pointer?", options:["Points to NULL","Points to freed memory","Not initialized","Points to another pointer"], ans:1},
+  {q:"Pointer arithmetic: If int *p points to array element, p+1 points to?", options:["Next byte","Next bit","Next integer element","Previous element"], ans:2},
+  {q:"Pointer that can point to any data type:", options:["Null pointer","Void pointer","Char pointer","Integer pointer"], ans:1},
+
+  // Hard (11-15)
+  {q:"Output of:\nint x=10; int *p=&x; int **q=&p; printf(\"%d\", **q);", options:["Address of p","10","Garbage","Compilation error"], ans:1},
+  {q:"Which is TRUE about pointers?", options:["Cannot be incremented","Cannot point to arrays","Can be incremented/decremented","Always 2 bytes"], ans:2},
+  {q:"Dynamic memory allocation function in C:", options:["malloc()","sizeof()","free()","reallocate()"], ans:0},
+  {q:"free() on pointer does:", options:["Deletes pointer variable","Deletes memory & pointer becomes dangling","Sets pointer NULL automatically","Copies memory content"], ans:1},
+  {q:"Pointer to function allows:", options:["Calling function using pointer","Storing variables","Allocating memory","Incrementing arrays"], ans:0}
+];
+
+const quizForm = document.getElementById("quizForm");
+
+
+questions.forEach((item,index)=>{
+  let card=document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<h3>Q${index+1}. ${item.q}</h3>`;
+  let optionsDiv=document.createElement("div");
+  optionsDiv.className="options";
+  item.options.forEach((opt,i)=>{
+    optionsDiv.innerHTML+=`<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+  });
+  card.appendChild(optionsDiv);
+  quizForm.appendChild(card);
+});
+
+
+function checkAnswers(){
+  let score=0;
+  questions.forEach((item,index)=>{
+    let options=document.getElementsByName("q"+index);
+    options.forEach((opt,i)=>{
+      let parent=opt.parentElement;
+      parent.classList.remove("correct","wrong");
+      if(i===item.ans) parent.classList.add("correct");
+      if(opt.checked && i!==item.ans) parent.classList.add("wrong");
+    });
+    let userAns=document.querySelector(`input[name="q${index}"]:checked`);
+    if(userAns && parseInt(userAns.value)===item.ans) score++;
+  });
+  document.getElementById("result").innerHTML=`<h2>Your Score: ${score} / ${questions.length}</h2>`;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+  document.querySelectorAll('.options label').forEach(label=>label.classList.remove('correct','wrong'));
+  document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

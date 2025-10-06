@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Introduction to AVL Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Introduction to AVL Tree</header>
+  <div class="container">
+
+    <h2>What is an AVL Tree?</h2>
+    <p>
+      An <b>AVL tree</b> is a self-balancing Binary Search Tree (BST).  
+      Its special feature is that it automatically keeps itself balanced, ensuring that it never becomes a long, inefficient chain.  
+      This guarantees that <b>searching, inserting, and deleting</b> data remains extremely fast. ⚡
+    </p>
+
+    <h2>The Problem with a Regular BST</h2>
+    <p>
+      A normal BST works great when data is added randomly.  
+      However, if you insert sorted data (like <code>10, 20, 30, 40</code>), the tree becomes a long skinny line:
+    </p>
+    <p class="analogy">In this worst-case scenario, the BST is no better than a simple linked list.  
+    Searching for an item may take <b>O(n)</b> time — checking every single node. The advantage of the tree is lost.</p>
+
+    <h2>How an AVL Tree Fixes This</h2>
+    <p>
+      An AVL tree follows all the same rules as a BST (“left is less, right is more”), but it adds two clever balancing tricks:
+    </p>
+
+    <h3>1️⃣ Balance Factor</h3>
+    <p>
+      Every node stores a <b>balance factor</b>:
+    </p>
+    <pre>
+Balance Factor = height(left subtree) - height(right subtree)
+    </pre>
+    <ul>
+      <li><b>0</b>: Both subtrees have the same height.</li>
+      <li><b>1</b>: The left subtree is one level taller.</li>
+      <li><b>-1</b>: The right subtree is one level taller.</li>
+    </ul>
+    <p>
+      If a node’s balance factor becomes <b>2</b> (too heavy left) or <b>-2</b> (too heavy right),  
+      the tree becomes “unbalanced” and must be fixed.
+    </p>
+
+    <h3>2️⃣ Rotations</h3>
+    <p>
+      When imbalance happens, the AVL tree uses <b>rotations</b> — small rearrangements of nodes.  
+      This restores balance while keeping the BST property intact.
+    </p>
+    <p class="analogy">
+      Think of it like shifting a few books on a shelf to balance the weight.  
+      The order remains the same, but the structure is stable again. 📚
+    </p>
+
+    <h2>Why Use an AVL Tree?</h2>
+    <ol>
+      <li><b>Guaranteed Performance:</b> Always balanced → operations run in <b>O(log n)</b>.</li>
+      <li><b>Reliability:</b> Fast lookups make it perfect for <b>databases, file systems, and networking</b>.</li>
+    </ol>
+
+    <p class="analogy">
+      In short: An AVL tree is a BST that works out at the “gym” 💪 — it does extra work (balance checks & rotations) to stay in shape, so it never slows you down.
+    </p>
+
+   
+    <div class="navigation">
+    
+      <a href="Balance-avl.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📍 Introduction to Pointers</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+   
+    .navigation {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📍 Introduction to Pointers</header>
+  <div class="container">
+    
+    <h2>What is a Pointer?</h2>
+    <p>
+      In programming, a <b>pointer</b> is a special variable that doesn’t store actual data,
+      but instead stores the <b>memory address</b> of another variable.
+    </p>
+    <p class="analogy">
+      Think of a normal variable as a box that contains a value (e.g., the number <code>25</code>).
+      A pointer is like a sticky note that has the <b>location of that box</b> written on it.
+      It doesn’t hold the value directly, but it tells you where to find it. 🗒️
+    </p>
+
+    <h2>Key Pointer Operations</h2>
+    <ul>
+      <li>
+        <b>Address-of Operator (&):</b> Retrieves the memory address of a variable.
+        Example: <code>&myVariable</code> gives the location of <code>myVariable</code>.
+      </li>
+      <li>
+        <b>Dereference Operator (*):</b> Accesses the value stored at the memory address
+        a pointer is pointing to. If <code>ptr</code> holds an address,
+        then <code>*ptr</code> gives the value at that location.
+      </li>
+    </ul>
+
+    <h2>Why Use Pointers?</h2>
+    <ol>
+      <li><b>Dynamic Memory Allocation:</b> Create and manage variables while the program is running.</li>
+      <li><b>Efficiency:</b> Pass large data to functions without copying, saving both time and memory.</li>
+      <li><b>Advanced Data Structures:</b> Build powerful structures like <b>linked lists, trees, and graphs</b>.</li>
+    </ol>
+
+    <h2>Example: Using Pointers in C++</h2>
+    <pre>
+// Simple C++ pointer example
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int num = 25;
+    int* ptr = &num;   // Pointer storing address of num
+
+    cout &lt;&lt; "Value of num: " &lt;&lt; num &lt;&lt; endl;
+    cout &lt;&lt; "Address of num: " &lt;&lt; &num &lt;&lt; endl;
+    cout &lt;&lt; "Pointer (ptr) stores: " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "Value at address (*ptr): " &lt;&lt; *ptr &lt;&lt; endl;
+    return 0;
+}
+    </pre>
+    <p class="analogy">
+      Here, <code>ptr</code> doesn’t contain the number 25 directly. Instead, it contains
+      the <b>location</b> of <code>num</code>. Using <code>*ptr</code>, we can look inside that
+      location and see the value. 🔍
+    </p>
+
+    
+    <div class="navigation">
+      <a href="pointer-appli.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

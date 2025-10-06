@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚚 Huge Pointers (Historical)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🚚 Huge Pointers (Historical)</header>
+  <div class="container">
+
+    <h2>What is a Huge Pointer?</h2>
+    <p>
+      A <b>huge pointer</b> is like a long-haul truck built to carry an oversized load across state lines. 🚚🛣️
+    </p>
+    <p class="analogy">
+      In 16-bit MS-DOS, memory was divided into 64 KB segments ("states"). Like far pointers, huge pointers could access any segment. But they had a special superpower: they could handle massive data that crossed segment boundaries without corrupting it.
+    </p>
+    <p>
+      Far pointers would "wrap around" when accessing huge arrays, while huge pointers automatically adjusted the segment, ensuring smooth access across the entire array.
+    </p>
+    <p class="analogy">
+      Think of it as a heavy-duty truck that adjusts for bridges, tolls, and weight limits along the journey. 🏗️
+    </p>
+    <p>
+      Due to extra calculations, huge pointers were slower, and in modern flat memory systems, they are completely obsolete.
+    </p>
+
+    <h2>Historical Code Example</h2>
+    <p>This is old Turbo C++/MS-DOS syntax and <b>will not compile today</b>:</p>
+    <pre>
+// --- HISTORICAL EXAMPLE: WILL NOT COMPILE TODAY ---
+#include &lt;dos.h&gt; // Old DOS-specific header
+
+void main() {
+    // Allocate a massive array, larger than 64 KB
+    char huge *big_array = (char huge *) farmalloc(80000L);
+
+    // Huge pointer correctly handles crossing segment boundary
+    for (long i = 0; i &lt; 80000L; i++) {
+        big_array[i] = 'X';
+    }
+
+    farfree(big_array);
+}
+    </pre>
+    <p class="analogy">
+      Huge pointers were a specialized, heavy-duty tool for an old problem that no longer exists in modern computing. 🏢💻
+    </p>
+
+   
+    <div class="navigation">
+      <a href="far-pointer.html">⬅ Back</a>
+      <a href="integer-pointer.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

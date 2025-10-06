@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 DFS Tree Explained</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 DFS Tree (Depth First Search)</header>
+  <div class="container">
+
+    <h2>What is a DFS Tree?</h2>
+    <p>A DFS tree is not a new type of tree—it’s a <b>map of the path</b> taken by the Depth First Search (DFS) algorithm when exploring a graph.</p>
+    <p class="analogy">Think of exploring a maze. A DFS tree is like drawing a map of only the paths you took to discover every corner, ignoring the unused paths. 🌀</p>
+
+    <h2>How is it Formed?</h2>
+    <p>When DFS explores a graph:</p>
+    <ol>
+      <li>It dives deep along one path until no unvisited node is left.</li>
+      <li>It backtracks to the previous nodes when stuck.</li>
+      <li>Only the edges used to <b>discover new nodes</b> are part of the DFS Tree.</li>
+    </ol>
+    <p class="analogy">In short, the DFS Tree shows only the “discovery routes” of your journey. 🗺️</p>
+
+    <h2>Classifying Edges in DFS</h2>
+    <p>The real power of a DFS Tree is that it helps classify all graph edges:</p>
+    <ul>
+      <li><b>Tree Edge:</b> Leads to a brand new node (forms the DFS Tree itself). 🌱</li>
+      <li><b>Back Edge:</b> Connects a node back to its ancestor → indicates a cycle. 🔄</li>
+      <li><b>Forward Edge:</b> Connects a node to its descendant (shortcut). ⏩</li>
+      <li><b>Cross Edge:</b> Connects two nodes in different branches. 🌉</li>
+    </ul>
+
+    <h2>Example</h2>
+    <p>Suppose DFS starts at <b>A</b> in a graph:</p>
+    <ul>
+      <li>(A → B), (B → C), (A → D) → <b>Tree Edges</b></li>
+      <li>(C → A) → <b>Back Edge</b> (cycle detected)</li>
+      <li>(A → C) → <b>Forward Edge</b></li>
+      <li>(D → C) → <b>Cross Edge</b></li>
+    </ul>
+
+    <h2>Key Insight</h2>
+    <p class="analogy">A DFS Tree is like a detective’s journal 🕵️—it doesn’t record every street in the city, only the roads you took and the shortcuts, loops, or bridges you discovered along the way.</p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="traversal.html">⬅ Back </a>
+      <a href="in-order-tree.html">Next ➡</a>
+    </div>
+
+  </div>
+</body>
+</html>

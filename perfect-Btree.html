@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Perfect Binary Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+ 
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Perfect Binary Tree</header>
+  <div class="container">
+    <h2>What is a Perfect Binary Tree?</h2>
+    <p>
+      A <b>perfect binary tree</b> is a binary tree where <b>every level</b> is completely filled with nodes.  
+      It’s the most <b>symmetrical</b> and balanced version of a binary tree. 🌟
+    </p>
+
+    <h2>The Two Strict Rules</h2>
+    <ul>
+      <li><b>Every internal node</b> must have exactly two children.</li>
+      <li><b>All leaf nodes</b> must be at the same level.</li>
+    </ul>
+
+    <p class="analogy">
+      Think of it like a <b>perfectly organized tournament bracket</b>—every match has exactly two players, and the bracket is completely filled out with no empty spots or byes. 🏆
+    </p>
+
+    <h2>Key Characteristics</h2>
+    <ul>
+      <li>A perfect binary tree of height <b>H</b> has exactly <code>2^(H+1) − 1</code> nodes.</li>
+      <li>The tree is both <b>full</b> and <b>complete</b>.</li>
+      <li>Every level looks “perfectly balanced.” ⚖️</li>
+    </ul>
+
+    <h2>Example</h2>
+    <pre>
+          1
+        /   \
+       2     3
+      / \   / \
+     4   5 6   7
+
+    // Height H = 2
+    // Total nodes = 2^(2+1) - 1 = 7
+    </pre>
+
+    
+    <div class="navigation">
+      <a href="type-Btree.html">⬅ back</a>
+      <a href="full-Btree.html">Next➡</a>
+    </div>
+  </div>
+</body>
+</html>

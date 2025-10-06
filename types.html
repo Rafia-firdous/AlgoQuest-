@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📂 Types of Data Structures</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+      border-bottom: 2px solid #6a11cb;
+      padding-bottom: 5px;
+      display: inline-block;
+    }
+    h3 {
+      color: #d1b3ff;
+      margin-top: 15px;
+      margin-bottom: 8px;
+    }
+    .section-box {
+      background: #3b006e;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .section-box ul {
+      margin: 10px 0 0 20px;
+    }
+    .section-box li {
+      margin-bottom: 8px;
+      list-style: "";
+    }
+    .highlight {
+      background: #330066;
+      padding: 12px;
+      border-left: 5px solid #ff99ff;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-style: italic;
+    }
+    .tip {
+      background: #2f2f45;
+      border-left: 5px solid #ff99ff;
+      padding: 10px 20px;
+      margin: 15px 0;
+      border-radius: 5px;
+      font-size: 0.95rem;
+    }
+    .nav-btns {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .nav-btns a {
+      text-decoration: none;
+      color: #fff;
+      background: #6a11cb;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .nav-btns a:hover {
+      background: #2575fc;
+    }
+  </style>
+</head>
+<body>
+  <header>📂 Types of Data Structures</header>
+
+  <div class="container">
+    <h2>1. Primitive Data Structures</h2>
+    <div class="section-box">
+      <p>These are the basic building blocks of programming. They store a single value at a time.</p>
+      <ul>
+        <li><b>Integer:</b> Whole numbers like 5, -10</li>
+        <li><b>Float / Double:</b> Numbers with decimals like 3.14, 2.5</li>
+        <li><b>Character:</b> Single letters or symbols like 'A', 'b'</li>
+        <li><b>Boolean:</b> True or False</li>
+      </ul>
+      <div class="highlight">💡 Think of these as the "atoms" of programming. Everything else is built using them.</div>
+    </div>
+
+    <h2>2. Non-Primitive Data Structures</h2>
+    <div class="section-box">
+      <p>These are more advanced structures made using primitive types. They can store multiple values and organize data efficiently.</p>
+
+      <h3>A. Linear Data Structures</h3>
+      <ul>
+        <li><b>Array:</b> Fixed-size list of same-type elements.</li>
+        <li><b>Linked List:</b> Nodes connected by pointers; size can grow or shrink.</li>
+        <li><b>Stack:</b> Last In, First Out (LIFO) – like a stack of plates.</li>
+        <li><b>Queue:</b> First In, First Out (FIFO) – like a line at a counter.</li>
+      </ul>
+      <div class="highlight">🔑 Linear structures follow an order. Used in lists, undo/redo, and task scheduling.</div>
+
+      <h3>B. Non-Linear Data Structures</h3>
+      <ul>
+        <li><b>Tree:</b> Hierarchical structure with root and child nodes, like a family tree.</li>
+        <li><b>Graph:</b> Nodes connected by edges; represents maps, networks, or relationships.</li>
+      </ul>
+      <div class="highlight">🔑 Data can branch out or interconnect. Used in file systems, social networks, shortest path algorithms.</div>
+
+      <h3>C. Hash-Based Structures (Advanced)</h3>
+      <ul>
+        <li><b>Hash Table / Hash Map:</b> Store data in key-value pairs for super-fast access.</li>
+      </ul>
+      <div class="highlight">🔑 Perfect for fast searching, caching, and database indexing.</div>
+    </div>
+
+    <div class="tip">
+      <b>Quick Tip:</b>
+      <ul>
+        <li>Linear → Straight line</li>
+        <li>Non-linear → Branches or networks</li>
+        <li>Hash → Keys for super-fast lookup</li>
+      </ul>
+    </div>
+
+  
+    <div class="nav-btns">
+      <a href="basic.html">⬅ Back </a>
+      <a href="characteristics.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

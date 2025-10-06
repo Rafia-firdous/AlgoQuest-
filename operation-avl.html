@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 AVL Tree Operations</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 AVL Tree Operations</header>
+  <div class="container">
+
+    <h2>Introduction</h2>
+    <p>
+      The main operations in an <b>AVL tree</b> are <b>Searching, Insertion, and Deletion</b>.  
+      While searching is identical to a Binary Search Tree (BST), insertion and deletion include an extra step:  
+      <b>rebalancing the tree</b> using rotations if it becomes unbalanced. 🔄
+    </p>
+
+    <h2>1. Searching</h2>
+    <p>
+      Searching in an AVL tree is the same as in a standard BST:
+    </p>
+    <ol>
+      <li>Start at the root and compare the key with the current node.</li>
+      <li>If the key is smaller → go left.</li>
+      <li>If the key is larger → go right.</li>
+      <li>If the key matches → node found ✅.</li>
+    </ol>
+    <p class="analogy"> Because the AVL tree is balanced, searching is guaranteed to take <b>O(log n)</b> time ⏱️. </p>
+
+    <h2>2. Insertion</h2>
+    <p>Insertion has two steps: standard BST insertion + rebalancing.</p>
+    <ol>
+      <li><b>Insert Node:</b> Place the node using normal BST rules.</li>
+      <li><b>Update Heights & Balance:</b> Move upward, updating each node’s height and balance factor.</li>
+      <li><b>Check Imbalance:</b> If balance factor = <code>2</code> or <code>-2</code>, perform a rotation.</li>
+    </ol>
+
+    <h3>Types of Imbalances & Fixes</h3>
+    <ul>
+      <li><b>Left-Left (LL):</b> Fixed with a Right Rotation.</li>
+      <li><b>Right-Right (RR):</b> Fixed with a Left Rotation.</li>
+      <li><b>Left-Right (LR):</b> Fixed with a Left Rotation + Right Rotation.</li>
+      <li><b>Right-Left (RL):</b> Fixed with a Right Rotation + Left Rotation.</li>
+    </ul>
+    <p class="analogy">Think of rotations as “tree yoga” 🧘—they keep the tree balanced and flexible!</p>
+
+    <h2>3. Deletion</h2>
+    <p>Deletion is more complex than insertion, but follows the same principle:</p>
+    <ol>
+      <li><b>Delete Node:</b> Use standard BST deletion rules (handle 0, 1, or 2 children).</li>
+      <li><b>Update Heights & Balance:</b> Move upward, adjusting height and checking balance factors.</li>
+      <li><b>Rebalance if Needed:</b> Perform rotations if balance factor = <code>2</code> or <code>-2</code>.  
+          Unlike insertion, multiple rotations may be required.</li>
+    </ol>
+    <p class="analogy">Deletion is like removing a Jenga block 🧩—you may need several adjustments to keep the tower standing straight.</p>
+
+    <h2>Summary</h2>
+    <p>
+      AVL operations = BST operations + balance check.  
+      This ensures the tree height never grows beyond <b>O(log n)</b>, keeping all operations efficient.
+    </p>
+
+  
+    <div class="navigation">
+      <a href="Balance-avl.html">⬅ back </a>
+      <a href="avl-rotation.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⏱️ AVL Tree Time Complexity</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    table, th, td {
+      border: 1px solid #b366ff;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #5c0099;
+      color: #fff;
+    }
+  
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>⏱️ AVL Tree Time Complexity</header>
+  <div class="container">
+
+    <h2>Why is Time Complexity O(log n)?</h2>
+    <p>
+      The primary strength of an <b>AVL tree</b> is its <b>guaranteed balance</b>. This balance ensures that the <b>height</b> of the tree is always proportional to <code>log n</code>, where <code>n</code> is the number of nodes.
+    </p>
+
+    <ul>
+      <li><b>No Worst-Case Scenario:</b> Unlike a regular BST that may degrade into a skewed chain (<code>O(n)</code>), an AVL tree’s <b>rotations</b> prevent imbalance. 🚫📉</li>
+      <li><b>Logarithmic Steps:</b> Each step down the tree halves the search space, ensuring only about <code>log n</code> steps are needed. 🔍</li>
+      <li><b>Rotation Overhead:</b> Extra work from rotations is constant-time (<code>O(1)</code>) and does not affect the overall complexity.</li>
+    </ul>
+
+    <p class="analogy">
+      Imagine finding a word in a dictionary 📖 — you don’t flip one page at a time. Instead, you cut the search space in half with each check. That’s what AVL trees do with nodes!
+    </p>
+
+    <h2>Summary of Time Complexities</h2>
+    <table>
+      <tr>
+        <th>Operation</th>
+        <th>Average Case</th>
+        <th>Worst Case</th>
+      </tr>
+      <tr>
+        <td>Search 🔎</td>
+        <td>O(log n)</td>
+        <td>O(log n)</td>
+      </tr>
+      <tr>
+        <td>Insertion ➕</td>
+        <td>O(log n)</td>
+        <td>O(log n)</td>
+      </tr>
+      <tr>
+        <td>Deletion ➖</td>
+        <td>O(log n)</td>
+        <td>O(log n)</td>
+      </tr>
+    </table>
+
+    <h2>Quick Recap</h2>
+    <p>
+      🔹 AVL trees keep height balanced.<br>
+      🔹 Operations always finish in <b>logarithmic time</b>.<br>
+      🔹 Reliable and efficient for applications requiring predictable performance.
+    </p>
+
+   
+    <div class="navigation">
+      <a href="avl-rotation.html">⬅ Back</a>
+      <a href="implement-avl.html">Next ➡</a>
+    </div>
+
+  </div>
+</body>
+</html>

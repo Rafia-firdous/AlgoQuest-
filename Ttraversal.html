@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 BST Traversals</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    h3 {
+      color: #ff99ff;
+      margin-top: 15px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 BST Traversals</header>
+  <div class="container">
+    <h2>What is Tree Traversal?</h2>
+    <p>
+      Tree traversal is the process of visiting each node in a tree exactly once in a specific order.  
+      For a Binary Search Tree (BST), we mainly use two categories:
+    </p>
+    <ul>
+      <li><b>Depth-First Search (DFS)</b> – Explore deep into branches before backtracking.</li>
+      <li><b>Breadth-First Search (BFS)</b> – Explore level by level, left to right.</li>
+    </ul>
+
+    <h2>Depth-First Traversals (DFS)</h2>
+    <p>DFS has three common types: In-order, Pre-order, and Post-order.</p>
+
+    <h3>1️⃣ In-order Traversal (Left → Root → Right)</h3>
+    <p>
+      This is the most common traversal for BSTs because it visits nodes in sorted order.  
+    </p>
+    <p><b>Steps:</b></p>
+    <ul>
+      <li>Go to the leftmost node.</li>
+      <li>Visit the Root.</li>
+      <li>Go to the right node.</li>
+    </ul>
+    <p class="analogy">It’s like reading a book from left to right. 📖</p>
+    <p><b>Example Output:</b> 20, 30, 40, 50, 60, 70, 80 ✅ (sorted order)</p>
+
+    <h3>2️⃣ Pre-order Traversal (Root → Left → Right)</h3>
+    <p>
+      Pre-order is useful for copying a tree since it starts from the root.
+    </p>
+    <p><b>Steps:</b></p>
+    <ul>
+      <li>Visit the Root.</li>
+      <li>Traverse the left node.</li>
+      <li>Traverse the right node.</li>
+    </ul>
+    <p class="analogy">It’s like planting a tree – you start with the root before adding branches. 🌱</p>
+    <p><b>Example Output:</b> 50, 30, 20, 40, 70, 60, 80</p>
+
+    <h3>3️⃣ Post-order Traversal (Left → Right → Root)</h3>
+    <p>
+      Post-order is useful for deleting a tree because it processes children before the parent.
+    </p>
+    <p><b>Steps:</b></p>
+    <ul>
+      <li>Traverse the left node.</li>
+      <li>Traverse the right node.</li>
+      <li>Visit the Root.</li>
+    </ul>
+    <p class="analogy">It’s like cleaning your house – finish all rooms (children) before locking the main door (root). 🏠</p>
+    <p><b>Example Output:</b> 20, 40, 30, 60, 80, 70, 50</p>
+
+    <h2>Breadth-First Traversal (BFS)</h2>
+    <p>
+      BFS is also known as <b>Level-Order Traversal</b>. It visits nodes level by level from left to right.
+    </p>
+    <p><b>Steps:</b></p>
+    <ul>
+      <li>Start at the root.</li>
+      <li>Visit all nodes at the current level.</li>
+      <li>Move to the next level and repeat.</li>
+    </ul>
+    <p><b>Example Output:</b> 50, 30, 70, 20, 40, 60, 80</p>
+
+  
+    <div class="navigation">
+      <a href="time -BST.html">⬅ Back</a>
+      <a href="implement-BST.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📘 DSA Binary Search Tree Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .card h3 {
+      color: #b8f0ff;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+    .options input { margin-right: 10px; }
+    .options label:hover { background: #6a11cb; }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { background: #2575fc; }
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct { background: #2e7d32 !important; color: white; }
+    .wrong   { background: #c62828 !important; color: white; }
+    .note { color: #d0d0d0; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>📘 DSA Binary Search Tree Quiz</header>
+
+  <div class="container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#2575fc;">Reset Quiz</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="note">Tip: After submission, correct options are highlighted in green and any wrong choices you made are highlighted in red.</div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "What is the defining property of a Binary Search Tree (BST)?", options: ["Left subtree has greater values", "Right subtree has smaller values", "Left < Root < Right", "All nodes are equal"], ans: 2 },
+      { q: "In a BST, what is the time complexity of searching in the average case?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], ans: 1 },
+      { q: "Which traversal of a BST results in sorted order of elements?", options: ["Preorder", "Inorder", "Postorder", "Level-order"], ans: 1 },
+      { q: "What is the time complexity of inserting a node in an unbalanced BST (worst case)?", options: ["O(log n)", "O(n)", "O(n log n)", "O(1)"], ans: 1 },
+      { q: "What is the height of a skewed BST with n nodes?", options: ["log n", "n", "n/2", "√n"], ans: 1 },
+      { q: "Which operation requires finding both the inorder predecessor and successor?", options: ["Searching", "Insertion", "Deletion", "Traversal"], ans: 2 },
+      { q: "The minimum element in a BST is found at:", options: ["Root", "Rightmost node", "Leftmost node", "Leaf node"], ans: 2 },
+      { q: "Which of the following can be used to convert a BST into a balanced BST?", options: ["Inorder traversal + Build tree", "Preorder traversal only", "Level-order traversal only", "None of these"], ans: 0 },
+      { q: "Which of the following BST operations takes O(h) time, where h is height of tree?", options: ["Search", "Insert", "Delete", "All of these"], ans: 3 },
+      { q: "If the inorder traversal of a BST is 1, 3, 4, 6, 7, 8, 10, what is the root node?", options: ["1", "4", "6", "7"], ans: 2 },
+      { q: "Which of the following sequences CANNOT represent preorder traversal of a BST?", options: ["10, 5, 1, 7, 40, 50", "30, 20, 10, 25, 40, 35, 50", "5, 10, 7, 40, 50", "10, 40, 30, 35, 20, 50"], ans: 3 },
+      { q: "What is the worst-case space complexity of recursive search in a BST?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 2 },
+      { q: "Which BST traversal is used to clone the structure of the tree exactly?", options: ["Inorder", "Preorder", "Postorder", "Level-order"], ans: 1 },
+      { q: "What is the maximum number of comparisons required to search in a BST with n nodes?", options: ["log n", "n", "n/2", "2n"], ans: 1 },
+      { q: "When all keys are inserted in increasing order into a BST, the structure becomes:", options: ["Balanced Tree", "Skewed Tree", "Complete Tree", "Full Binary Tree"], ans: 1 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    function createQuizUI() {
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>Q${index + 1}. ${item.q}</h3>`;
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        item.options.forEach((opt, i) => {
+          const inputId = `q${index}_opt${i}`;
+          optionsDiv.innerHTML += `<label for="${inputId}"><input id="${inputId}" type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        card.appendChild(optionsDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    createQuizUI();
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const opts = document.getElementsByName("q" + index);
+        opts.forEach((opt, i) => {
+          const parent = opt.parentElement;
+          parent.classList.remove("correct", "wrong");
+          if (i === item.ans) parent.classList.add("correct");
+          if (opt.checked && i !== item.ans) parent.classList.add("wrong");
+        });
+        const userSelection = document.querySelector(`input[name="q${index}"]:checked`);
+        if (userSelection && parseInt(userSelection.value, 10) === item.ans) score++;
+      });
+
+      document.getElementById("result").innerHTML = `<h2>Your Score: ${score} / ${questions.length}</h2>`;
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+      document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.getElementById("result").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

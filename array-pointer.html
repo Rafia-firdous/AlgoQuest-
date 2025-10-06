@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📌 Array Pointers in C++</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📌 Array Pointers in C++</header>
+  <div class="container">
+
+    <h2>What is an Array Pointer?</h2>
+    <p>
+      An <b>array pointer</b> is like the main signpost at the entrance of a housing complex. 🏠🏠🏠
+    </p>
+    <p class="analogy">
+      While a regular pointer points to a single house, an array pointer points to the entire complex as one unit. When you move it, it jumps over the whole array, not just one element.
+    </p>
+    <p>
+      Array pointers are particularly useful when passing entire arrays to functions or when you need to work with the whole array at once.
+    </p>
+
+    <h2>Code Example</h2>
+    <pre>
+#include &lt;iostream&gt;
+
+int main() {
+    // An array of 5 integers, our "housing complex"
+    int arr[5] = {10, 20, 30, 40, 50};
+
+    // A regular pointer pointing to the first "house"
+    int* p = arr;
+
+    // An array pointer pointing to the entire "complex"
+    int (*ptr)[5] = &arr;
+
+    std::cout &lt;&lt; "--- Initial Addresses ---" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Regular pointer (p) points to: " &lt;&lt; p &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Array pointer (ptr) points to: " &lt;&lt; ptr &lt;&lt; std::endl;
+
+    // Move both pointers to the "next" thing
+    p++;
+    ptr++;
+
+    std::cout &lt;&lt; "\n--- Addresses After Incrementing ---" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Regular pointer now points to:  " &lt;&lt; p &lt;&lt; std::endl;
+    std::cout &lt;&lt; "Array pointer now points to:    " &lt;&lt; ptr &lt;&lt; std::endl;
+
+    return 0;
+}
+    </pre>
+
+    <h2>Output</h2>
+    <pre>
+--- Initial Addresses ---
+Regular pointer (p) points to: 0x7ffc1234abc0
+Array pointer (ptr) points to: 0x7ffc1234abc0
+
+--- Addresses After Incrementing ---
+Regular pointer now points to:  0x7ffc1234abc4
+Array pointer now points to:    0x7ffc1234abd4
+    </pre>
+    <p class="analogy">
+      Notice how the regular pointer moves by just one element (4 bytes), while the array pointer jumps the entire array (20 bytes). It's like the difference between moving house by house versus moving entire complexes! 🏘️
+    </p>
+
+ 
+    <div class="navigation">
+      <a href="integer-pointer.html">⬅ Back</a>
+      <a href="structure-pointer.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

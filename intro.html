@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 Introduction to Arrays</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+      background: #3b006e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #d1b3ff;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #5c0099;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #330066;
+    }
+
+    tr:hover {
+      background: #4d0099;
+      transition: 0.3s;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    .observations {
+      margin-top: 20px;
+      background: #330066;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+
+  </style>
+</head>
+<body>
+  <header>📘 Introduction to Arrays</header>
+
+  <div class="container">
+    <h2>What is an Array?</h2>
+    <p>
+      An <b>Array</b> is a container used to store a collection of items of the same type, 
+      like a list of numbers or names. Think of it as a row of mailboxes, 
+      where each box can hold one letter and is identified by a number. 📬
+    </p>
+
+    <h2>How Arrays Work</h2>
+    <p>
+      Each item in an array has two key features:
+      <ul>
+        <li><b>Element:</b> The actual value stored (e.g., 10, "Alice").</li>
+        <li><b>Index:</b> The position of the element in the array, starting from <b>0</b>.</li>
+      </ul>
+    </p>
+
+    <h2>Example: Student Scores</h2>
+    <table>
+      <tr>
+        <th>Score (Element)</th>
+        <td>85</td>
+        <td>92</td>
+        <td>78</td>
+        <td>95</td>
+        <td>88</td>
+      </tr>
+      <tr>
+        <th>Index</th>
+        <td>0</td>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+      </tr>
+    </table>
+
+    <p>
+      To get the third score, you look at <b>index 2</b>, which gives <b>78</b>.
+    </p>
+
+    <h2>Why Are Arrays Useful?</h2>
+    <ul>
+      <li><b>Organization:</b> Store related data together (e.g., scores).</li>
+      <li><b>Easy Access:</b> Get data quickly using the index.</li>
+      <li><b>Efficiency:</b> Perform operations on many items using loops.</li>
+    </ul>
+
+    <h2>Simple Example in Code</h2>
+    <pre>
+fruits = ["Apple", "Banana", "Cherry", "Mango"]
+
+fruits[0] ➝ "Apple" 🍎
+fruits[1] ➝ "Banana" 🍌
+fruits[3] ➝ "Mango" 🥭
+    </pre>
+
+   
+    <div class="navigation">
+     
+      <a href="properties.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

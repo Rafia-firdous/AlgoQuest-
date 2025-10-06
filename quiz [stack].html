@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 DSA Stack Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .card h3 {
+      color: #00c6ff;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .options label:hover {
+      background: #6a11cb;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 15px 10px 15px 0;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2575fc;
+    }
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct {
+      background: #2e7d32 !important;
+      color: white;
+    }
+    .wrong {
+      background: #c62828 !important;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>📘 DSA Stack Quiz</header>
+
+<div class="container">
+  <form id="quizForm"></form>
+  <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+  <button type="button" onclick="resetQuiz()">Reset Quiz</button>
+  <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+  // Easy (1-5)
+  {q:"Which principle does a stack follow?", options:["FIFO","LIFO","Random access","Circular"], ans:1},
+  {q:"Which operation removes the top element from a stack?", options:["push","pop","enqueue","peek"], ans:1},
+  {q:"What does the push operation do in a stack?", options:["Deletes top element","Returns top element","Adds element to top","Traverses the stack"], ans:2},
+  {q:"Which of the following is a real-life example of a stack?", options:["Queue at a ticket counter","Pile of plates","Train compartments","Parking lot"], ans:1},
+  {q:"In an empty stack, which operation cannot be performed?", options:["push","pop","size","isEmpty"], ans:1},
+
+  // Medium (6-10)
+  {q:"Which operation gives the top element without removing it?", options:["pop","peek","push","traverse"], ans:1},
+  {q:"Time complexity for push or pop operation in stack is:", options:["O(n)","O(log n)","O(1)","O(n²)"], ans:2},
+  {q:"Which data structure is used for function call management in programming languages?", options:["Queue","Stack","Linked List","Tree"], ans:1},
+  {q:"Which of the following can be used to implement a stack efficiently?", options:["Array","Binary tree","Graph","Hash table"], ans:0},
+  {q:"After pushing 10, 20, 30 sequentially to an empty stack, which element will pop first?", options:["10","20","30","Cannot determine"], ans:2},
+
+  // Hard (11-15)
+  {q:"Evaluate the postfix expression `5 6 2 + * 12 4 / -`.", options:["36","44","28","24"], ans:2},
+  {q:"Stack overflow occurs when:", options:["Trying to pop from empty stack","Trying to push in a full stack","Peek operation is called","Stack is implemented using array"], ans:1},
+  {q:"Which algorithm uses a stack for checking balanced parentheses?", options:["DFS","BFS","Quick sort","Merge sort"], ans:0},
+  {q:"Converting an infix expression to postfix uses which data structure?", options:["Queue","Stack","Array","Linked List"], ans:1},
+  {q:"Reverse a stack using recursion without extra stack. Which approach is used?", options:["Iterative loop","Recursion with pop and insert","Extra array","Two pointers"], ans:1}
+];
+
+const quizForm = document.getElementById("quizForm");
+
+
+questions.forEach((item,index)=>{
+  let card = document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<h3>Q${index+1}. ${item.q}</h3>`;
+  let optionsDiv=document.createElement("div");
+  optionsDiv.className="options";
+  item.options.forEach((opt,i)=>{
+    optionsDiv.innerHTML += `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+  });
+  card.appendChild(optionsDiv);
+  quizForm.appendChild(card);
+});
+
+
+function checkAnswers(){
+  let score=0;
+  questions.forEach((item,index)=>{
+    let options = document.getElementsByName("q"+index);
+    options.forEach((opt,i)=>{
+      let parent = opt.parentElement;
+      parent.classList.remove("correct","wrong");
+      if(i===item.ans) parent.classList.add("correct");
+      if(opt.checked && i!==item.ans) parent.classList.add("wrong");
+    });
+    let userAns = document.querySelector(`input[name="q${index}"]:checked`);
+    if(userAns && parseInt(userAns.value)===item.ans) score++;
+  });
+  document.getElementById("result").innerHTML=`<h2>Your Score: ${score} / ${questions.length}</h2>`;
+}
+
+
+function resetQuiz(){
+  document.querySelectorAll('input[type="radio"]').forEach(input=>input.checked=false);
+  document.querySelectorAll('.options label').forEach(label=>label.classList.remove('correct','wrong'));
+  document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

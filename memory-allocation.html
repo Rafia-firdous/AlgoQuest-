@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💾 Memory Allocation in Arrays</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 1rem;
+      background: #3b006e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      border: 1px solid #d1b3ff;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    table th {
+      background: #5c0099;
+      color: #fff;
+    }
+
+    table tr:nth-child(even) {
+      background: #330066;
+    }
+
+    table tr:hover {
+      background: #4d0099;
+      transition: 0.3s;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>💾 Memory Allocation in Arrays</header>
+
+  <div class="container">
+    <h2>Contiguous Memory in Arrays</h2>
+    <p>
+      An array's elements are stored in a contiguous block of memory. This means they are placed right next to each other, with no gaps.
+    </p>
+    <p class="analogy">
+      Think of it like a row of connected and numbered parking spots in a garage. 🚗 🚗 🚗 🚗
+    </p>
+
+    <h2>How Contiguous Memory Works</h2>
+    <p>
+      When you declare an array, the OS finds a large enough empty block and reserves it for the entire array.
+    </p>
+    <p class="analogy">
+      Analogy: If you need 5 parking spots for 5 cars, the system finds a single empty row of 5 spots. It doesn’t scatter them.
+    </p>
+
+    <h2>Example: 4 Integers in Memory</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Memory Address</th>
+          <th>1000</th>
+          <th>1004</th>
+          <th>1008</th>
+          <th>1012</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>Array Index</th>
+          <td>0</td>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <th>Element Value</th>
+          <td>25</td>
+          <td>10</td>
+          <td>42</td>
+          <td>8</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why This Matters</h2>
+    <p>
+      Contiguous memory allows the computer to find any element instantly using simple math:
+    </p>
+    <pre>
+Element_Address = Start_Address + (Index * Size_of_Element)
+    </pre>
+    <ul>
+      <li><b>Start_Address:</b> Beginning of the array (e.g., 1000)</li>
+      <li><b>Index:</b> Position of the element (e.g., 2)</li>
+      <li><b>Size_of_Element:</b> Memory each element uses (e.g., 4 bytes)</li>
+    </ul>
+    <p class="analogy">
+      Example: To find element at index 2 → Address = 1000 + (2 * 4) = 1008. The computer can jump directly to 1008 to get value 42. ⚡
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="time-complexity[arr].html">⬅ Back</a>
+      <a href="Quiz on arr.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

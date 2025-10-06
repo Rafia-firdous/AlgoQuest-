@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 AVL Tree Balance Factor</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 AVL Tree Balance Factor</header>
+  <div class="container">
+
+    <h2>What is a Balance Factor?</h2>
+    <p>
+      The <b>balance factor</b> of a node in an <b>AVL tree</b> tells us if the tree is balanced at that node.  
+      It ensures the tree doesn’t get lopsided, helping maintain <b>logarithmic time complexity</b>. ⚖️
+    </p>
+
+    <h2>Formula</h2>
+    <pre>
+Balance Factor = height(left subtree) - height(right subtree)
+    </pre>
+    <p>
+      <b>Height:</b> The longest path from the node down to a leaf.  
+      - Empty tree: <code>-1</code>  
+      - Single node: <code>0</code>
+    </p>
+
+    <h2>The Rule of Balance</h2>
+    <ul>
+      <li><b>+1:</b> Left subtree is taller by one → Balanced ✅</li>
+      <li><b>0:</b> Both subtrees are equal → Perfectly balanced ✅</li>
+      <li><b>-1:</b> Right subtree is taller by one → Balanced ✅</li>
+    </ul>
+    <p class="analogy">
+      If the balance factor becomes <code>2</code> or <code>-2</code>, the tree becomes unbalanced and triggers a rotation. 🔄
+    </p>
+
+    <h2>Example Calculation</h2>
+    <p>Consider this AVL tree:</p>
+    <ul>
+      <li><b>Node 30:</b> Left height = 0, Right height = 0 → BF = 0 ✅</li>
+      <li><b>Node 70:</b> Left height = 0, Right height = -1 → BF = 1 ✅</li>
+      <li><b>Node 50 (Root):</b> Left height = 1, Right height = 1 → BF = 0 ✅</li>
+    </ul>
+    <p>Since all nodes have BF = -1, 0, or 1 → This is a valid AVL tree. 🎉</p>
+
+    <h2>When Rotations Are Needed</h2>
+    <p>
+      If a new insertion causes any node’s BF to become <b>2</b> or <b>-2</b>, 
+      the tree will immediately perform one of the four rotations (LL, RR, LR, RL) to restore balance.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="intro-avl.html">⬅ Back</a>
+      <a href="operation-avl.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

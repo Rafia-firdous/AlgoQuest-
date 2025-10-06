@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Types of Trees in DSA</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    ul {
+      margin-left: 20px;
+    }
+   
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #7a00cc;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #5c0099;
+      color: #fff;
+    }
+    td {
+      background-color: #3a006b;
+      color: #f3e6ff;
+    }
+   
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Types of Trees in DSA</header>
+  <div class="container">
+
+    <h2>The Tree: A Smarter Way to Organize!</h2>
+    <p>
+      Imagine an upside-down family tree. That's exactly what a tree data structure is! 
+      Instead of a straight line, it's a way to organize information with a top-down, branching structure.  
+      It's perfect for showing <b>relationships</b> and <b>hierarchies</b>, like folders on a computer or a company's organization chart. 
+    </p>
+
+    <h2>Main Types of Trees</h2>
+    <ul>
+      <li><b>General Tree:</b> The most basic type where a node can have any number of children. Used for simple hierarchies like a file system.</li>
+      <li><b>Binary Tree (BT):</b> Each node has at most two children (left & right).</li>
+      <li><b>Binary Search Tree (BST):</b> Ordered Binary Tree where left < parent < right. Searching is very fast. 🔍</li>
+      <li><b>Balanced Tree:</b> (e.g., AVL, Red-Black) Self-balancing BST that keeps operations efficient. ⚖️</li>
+      <li><b>B-Tree:</b> A wide and short tree used in databases for faster disk access.</li>
+      <li><b>Heap:</b> Parent node is always ≥ (Max-Heap) or ≤ (Min-Heap) its children. Perfect for priority queues. 🎯</li>
+    </ul>
+
+    <h2>Tree Concepts Table</h2>
+    <table>
+      <tr>
+        <th>Tree Type</th>
+        <th>What It Means</th>
+        <th>Analogy</th>
+      </tr>
+      <tr>
+        <td>General Tree</td>
+        <td>Node can have any number of children</td>
+        <td>Like a folder system 📂</td>
+      </tr>
+      <tr>
+        <td>Binary Tree</td>
+        <td>Each node has ≤ 2 children</td>
+        <td>Like "yes/no" decision paths 🤔</td>
+      </tr>
+      <tr>
+        <td>Binary Search Tree (BST)</td>
+        <td>Left < Parent < Right (sorted)</td>
+        <td>Like a dictionary 📖</td>
+      </tr>
+      <tr>
+        <td>Balanced Tree</td>
+        <td>Automatically keeps height small</td>
+        <td>Like an equal-weight scale ⚖️</td>
+      </tr>
+      <tr>
+        <td>B-Tree</td>
+        <td>Wide, short tree used in databases</td>
+        <td>Like a library index 📚</td>
+      </tr>
+      <tr>
+        <td>Heap</td>
+        <td>Max/Min always at the root</td>
+        <td>Like a leaderboard 🏆</td>
+      </tr>
+    </table>
+
+   
+    <div class="navigation">
+      <a href="tree struct.html">⬅ Back</a>
+      <a href="traversal.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>
