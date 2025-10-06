@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🛰️ Far Pointers (Historical)</title>
+  <title>📡 Near Pointers (Historical)</title>
   <style>
     body {
       font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -52,6 +52,7 @@
     ul {
       margin-left: 20px;
     }
+   
     .navigation {
       display: flex;
       justify-content: space-between;
@@ -72,52 +73,47 @@
   </style>
 </head>
 <body>
-  <header>🛰️ Far Pointers (Historical)</header>
+  <header>📡 Near Pointers (Historical)</header>
   <div class="container">
 
-    <h2>What is a Far Pointer?</h2>
+    <h2>What is a Near Pointer?</h2>
     <p>
-      A <b>far pointer</b> is like a satellite phone that can call anywhere in the world. 🛰️📱
+      A <b>near pointer</b> is like a walkie-talkie that only works within your neighborhood. -.. --- -.
     </p>
     <p class="analogy">
-      In 16-bit MS-DOS, memory was divided into 64 KB segments. While near pointers could only access memory within their own "neighborhood," far pointers could reach any memory location across the system.
+      In old 16-bit systems (like MS-DOS), memory was divided into 64 KB segments. A near pointer was small and fast because it only needed to store a 16-bit offset, enough to address locations within the current segment.
     </p>
     <p>
-      Far pointers were larger and slower because they stored a full address:
-    </p>
-    <ul>
-      <li><b>Segment:</b> Which neighborhood to go to.</li>
-      <li><b>Offset:</b> The specific house number within that neighborhood.</li>
-    </ul>
-    <p>
-      In modern 32-bit and 64-bit systems, memory is a single, flat space. All pointers are effectively "far," making these historic far pointers obsolete.
+      It couldn’t reach outside its segment. For that, a <b>far pointer</b> was required. In modern 32-bit or 64-bit systems, near pointers are obsolete because memory is "flat"—no neighborhoods! 🌆
     </p>
 
     <h2>Historical Code Example</h2>
-    <p>This is old Turbo C++ syntax and <b>will not compile today</b>. It's just for illustration:</p>
+    <p>This code is from old compilers like Turbo C++ and <b>will not compile on modern systems</b>. It shows how near pointers looked:</p>
     <pre>
 // --- HISTORICAL EXAMPLE: WILL NOT COMPILE TODAY ---
 #include &lt;iostream.h&gt; // Old header
 
 void main() {
-    // 'long far *ptr' declares a far pointer (32-bit: 16 for segment + 16 for offset)
-    long far *ptr;
+    // 'char near *ptr' declares a near pointer to a character.
+    char near *ptr;
 
-    // Assign an address using segment:offset (MK_FP macro)
-    ptr = (long far *) MK_FP(0xA000, 0x1234);
+    char my_char = 'A';
 
-    // Access memory anywhere
-    cout &lt;&lt; "A far pointer could access memory anywhere." &lt;&lt; endl;
+    // Works only if 'my_char' is in the same segment
+    ptr = &my_char;
+
+    cout &lt;&lt; "Value pointed to by near pointer: " &lt;&lt; *ptr &lt;&lt; endl;
 }
     </pre>
+
     <p class="analogy">
-      Think of far pointers as clever tools to overcome old memory limitations. Modern systems have made them obsolete. 🏙️
+      Think of it as a relic from computing history, like a floppy disk 💾. Fast and optimized in its time, but now replaced by modern memory management.
     </p>
 
-   \
+    
     <div class="navigation">
-      <a href="near-pointer.html">⬅ Back</a>
-      <a href="huge-pointer.html">Next ➡ </a>
+      <a href="complex-pointer.html">⬅ Back </a>
+      <a href="far-pointer.html">Next ➡</a>
     </div>
   </div>
 </body>
