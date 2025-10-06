@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Singly Linked List</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .diagram {
+      background: #3b006e;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Singly Linked List</header>
+
+  <div class="container">
+    <h2>What is a Singly Linked List?</h2>
+    <p>
+      A singly linked list is a way to store a list of items. Unlike an array where items are stored side-by-side in one big block of memory, 
+      a linked list is made of individual pieces called <b>nodes</b> that are chained together, one after the another.
+    </p>
+    <p>
+      The "singly" part means that the chain is a one-way street — each node only knows about the <b>next</b> node in the list, not the one before it.
+    </p>
+    <p class="analogy">
+      Think of it like a scavenger hunt. You start with the first clue (head). That clue has some information (data) and tells you where the next clue is (next). 
+      You follow this chain until the last one says "The End" (null). 🕵️‍♂️
+    </p>
+
+    <h2>The Building Block: The Node</h2>
+    <ul>
+      <li><b>Data:</b> The actual information you want to store (e.g., a number, a name). 📦</li>
+      <li><b>Next:</b> A pointer (or a link) that points to the next node in the chain. 👉</li>
+    </ul>
+    <p>If a node is the last one in the list, its <code>next</code> pointer is <code>null</code> (nothing).</p>
+
+    <h2>Example: A Simple Shopping List</h2>
+
+    <h3>1. The Empty List</h3>
+    <div class="diagram">head → null</div>
+
+    <h3>2. Adding "Milk"</h3>
+    <div class="diagram">head → ["Milk" | next] → null</div>
+
+    <h3>3. Adding "Bread"</h3>
+    <div class="diagram">head → ["Milk"] → ["Bread"] → null</div>
+
+    <h3>4. Adding "Eggs"</h3>
+    <div class="diagram">head → ["Milk"] → ["Bread"] → ["Eggs"] → null</div>
+
+    <h2>Traversing the List</h2>
+    <p>
+      Because this is a one-way chain, you can only read the list from start to finish. 
+      You can’t jump directly to "Eggs," and once you’re at "Bread," you can’t go back to "Milk."
+    </p>
+    <ol>
+      <li>Start with a temporary pointer at the head.</li>
+      <li>Check if the current node is null. If not:</li>
+      <ul>
+        <li>Read the node’s data.</li>
+        <li>Move to the next node using its pointer.</li>
+      </ul>
+      <li>Repeat until you reach null.</li>
+    </ol>
+
+    <h2>Code Example</h2>
+    <pre>
+// A blueprint for what a Node looks like
+class Node {
+public:
+    string data; // The shopping item
+    Node* next;  // Pointer to the next item
+};
+
+// Building the list
+Node* head;
+Node* milkNode = new Node(); milkNode->data = "Milk";
+Node* breadNode = new Node(); breadNode->data = "Bread";
+Node* eggsNode = new Node(); eggsNode->data = "Eggs";
+
+head = milkNode;
+milkNode->next = breadNode;
+breadNode->next = eggsNode;
+eggsNode->next = nullptr; // End of list
+
+// Traversing and printing the list
+Node* currentNode = head;
+while (currentNode != nullptr) {
+    cout << currentNode->data << endl;
+    currentNode = currentNode->next;
+}
+    </pre>
+
+    <h3>Output:</h3>
+    <pre>
+Milk
+Bread
+Eggs
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="intro on LL.html">⬅ Back</a>
+      <a href="doubly.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

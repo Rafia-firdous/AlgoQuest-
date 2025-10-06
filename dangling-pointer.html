@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚠️ Dangling Pointers in C++</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>⚠️ Dangling Pointers in C++</header>
+
+  <div class="container">
+    <h2>What is a Dangling Pointer?</h2>
+    <p>
+      A <b>dangling pointer</b> is a pointer that continues to reference a memory location
+      after the memory has been freed or gone out of scope.
+    </p>
+    <p class="analogy">
+      A dangling pointer is like having a key to a house that's just been demolished. 🔑🏚️  
+      The key (pointer) still leads you to the plot of land (address), but the house (data) is gone.
+    </p>
+
+    <h2>Why Are Dangling Pointers Dangerous?</h2>
+    <ul>
+      <li><b>Undefined Behavior:</b> Dereferencing may crash or corrupt other memory.</li>
+      <li><b>Unpredictable:</b> Sometimes it seems to work, sometimes it doesn’t.</li>
+      <li><b>Security Risk:</b> Attackers may exploit dangling pointers to inject malicious data.</li>
+    </ul>
+
+    <h2>Common Causes</h2>
+    <ol>
+      <li>Returning the address of a local variable from a function.</li>
+      <li>Using a pointer after <code>delete</code> or <code>free()</code>.</li>
+      <li>Accessing memory after its scope has ended.</li>
+    </ol>
+
+    <h2>Code Example</h2>
+    <pre>
+// C++ Example: Dangling Pointer
+#include &lt;iostream&gt;
+using namespace std;
+
+int* createAndDestroy() {
+    int local_variable = 123;
+    // Exists only inside this function
+    
+    return &local_variable; // ❌ DANGER: returning address of local variable
+} // local_variable destroyed here
+
+int main() {
+    int* dangling_ptr = createAndDestroy();
+
+    cout &lt;&lt; "Dangling pointer holds: " &lt;&lt; dangling_ptr &lt;&lt; endl;
+
+    // ❌ Dereferencing now is unsafe
+    // cout &lt;&lt; "Value: " &lt;&lt; *dangling_ptr &lt;&lt; endl;
+
+    // ✅ Safe practice
+    dangling_ptr = nullptr;
+
+    return 0;
+}
+    </pre>
+
+    <h2>Potential Output</h2>
+    <pre>
+Dangling pointer holds: 0x7ffc23ab  // Old address
+// Dereferencing may print garbage or crash
+    </pre>
+
+    <p class="analogy">
+      To avoid dangling pointers: Never return the address of local variables,  
+      and always set a pointer to <code>nullptr</code> after freeing its memory. 🛡️
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="wild-pointer.html">⬅ Back</a>
+      <a href="complex-pointer.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

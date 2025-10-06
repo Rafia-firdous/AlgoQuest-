@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Segment Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Segment Tree</header>
+
+  <div class="container">
+    <h2>What is a Segment Tree?</h2>
+    <p>
+      A <b>Segment Tree</b> is a binary tree that allows you to answer <b>range queries</b> over an array efficiently. 
+      These queries could be finding the sum, minimum, maximum, or another combined value within a specific range of array indices. ⚡
+    </p>
+
+    <h2>Main Advantage</h2>
+    <p>
+      Both querying a range and updating an array element take logarithmic time <code>O(log n)</code>, 
+      which is much faster than the linear time <code>O(n)</code> required by a simple loop.
+    </p>
+
+    <h2>How It Works</h2>
+    <p>
+      A Segment Tree works by pre-processing the array and storing the results of range computations in its nodes:
+    </p>
+
+    <ul>
+      <li><b>Leaf Nodes:</b> Each leaf node represents a single element of the original array.</li>
+      <li><b>Internal Nodes:</b> Each internal node represents the "merge" or combination of its children's ranges. 
+        For example, in a sum-based segment tree, an internal node's value is the sum of its left and right children. </li>
+      <li><b>Root Node:</b> Represents the entire array (e.g., the sum of all its elements).</li>
+    </ul>
+
+    <h2>Example: Range Sum Query</h2>
+    <p>
+      Suppose we have the array <code>A = [2, 5, 1, 8, 4, 9]</code>. The Segment Tree is built like this:
+    </p>
+
+    <ul>
+      <li>The root stores the sum of the whole array (29).</li>
+      <li>Its left child stores the sum of the first half <code>[2, 5, 1]</code> = 8.</li>
+      <li>Its right child stores the sum of the second half <code>[8, 4, 9]</code> = 21.</li>
+      <li>This continues until the leaf nodes store individual elements: 2, 5, 1, 8, 4, 9.</li>
+    </ul>
+
+    <p class="analogy">
+      To find the sum of a range, like indices 2 to 4 <code>[1, 8, 4]</code>, the tree quickly combines values from a few pre-computed nodes instead of looping through each element. ⚡
+    </p>
+
+    <h2>Summary</h2>
+    <p>
+      In short, a Segment Tree is a clever way to pre-calculate and store information about array ranges, 
+      making future queries extremely fast.
+    </p>
+
+    <h2>Example Tree Representation</h2>
+    <pre>
+            29
+           /  \
+          8    21
+         / \   / \
+        2   6 12  9
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="balanced-Btree.html">⬅ Back</a>
+      <a href="redblack-Btree.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

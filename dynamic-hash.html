@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔑 Dynamic Hashing</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔑 Dynamic Hashing</header>
+
+  <div class="container">
+    <h2>What is Dynamic Hashing?</h2>
+    <p>
+      Dynamic hashing is a technique that allows a hash table to <b>grow or shrink</b> automatically as records are added or removed. 
+      This solves the main limitation of static hashing, which has a fixed size.
+    </p>
+
+    <h2>The Core Idea</h2>
+    <p>
+      The goal of dynamic hashing is to maintain efficient access by adapting the table's size according to the number of records. 
+      Unlike static hashing, it avoids rehashing the entire table each time the table changes.
+    </p>
+
+    <h2>How It Works</h2>
+    <ul>
+      <li><b>Directory:</b> Hash function maps keys to a directory index. The directory contains pointers to buckets. 🗂️</li>
+      <li><b>Buckets:</b> Each pointer points to a bucket that can store multiple records. 📦</li>
+      <li><b>Splitting:</b> When a bucket fills, it is split into two, and records are redistributed. 🔄</li>
+      <li><b>Directory Growth:</b> The directory can double in size if needed to accommodate new buckets, faster than rehashing all records. 🚀</li>
+    </ul>
+    <p class="analogy">
+      Think of it as a filing system that adds new drawers automatically when the current drawer gets full. Each drawer can hold multiple files, 
+      and the index guides you to the correct drawer. 🗃️
+    </p>
+
+    <h2>Advantages of Dynamic Hashing</h2>
+    <ul>
+      <li><b>Flexibility:</b> Table grows and shrinks as needed, avoiding overflow. 🔧</li>
+      <li><b>Efficient Use of Space:</b> Allocates memory as required, minimizing waste. 💾</li>
+      <li><b>Good Performance:</b> Maintains fast access times by keeping bucket load low. ⚡</li>
+    </ul>
+
+    <h2>Common Methods</h2>
+    <ul>
+      <li>Extendible Hashing</li>
+      <li>Linear Hashing</li>
+    </ul>
+
+    <pre>
+// Example: Pseudo C++ Concept
+class Bucket {
+    int records[SIZE];
+    int count;
+};
+
+Bucket* directory[DIR_SIZE];
+
+void insert(int key) {
+    int index = hashFunction(key); // maps to directory
+    Bucket* b = directory[index];
+    if (b->count < SIZE) {
+        b->records[b->count++] = key;
+    } else {
+        // Bucket full → split bucket and redistribute
+    }
+}
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="static-hash.html">⬅ back/a>
+      <a href="quiz-hash.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔑 Static Hashing</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔑 Static Hashing</header>
+
+  <div class="container">
+    <h2>What is Static Hashing?</h2>
+    <p>
+      Static hashing is a method where the hash table has a <b>fixed size</b>, and the set of keys is known in advance. 
+      The table's size does not change, and records cannot be added or deleted dynamically.
+    </p>
+
+    <h2>Key Characteristics</h2>
+    <ul>
+      <li><b>Fixed Size:</b> Number of buckets is determined at the beginning and never changes. 📏</li>
+      <li><b>Known Keys:</b> Best used when keys are static and known beforehand (e.g., reserved keywords in programming languages). 🔑</li>
+      <li><b>Collision Resolution:</b> Techniques like separate chaining or open addressing are used, but only within the fixed-size table. ⚡</li>
+    </ul>
+
+    <h2>How It Works</h2>
+    <p>
+      A hash function maps keys to a fixed range of addresses (e.g., 0–99 for a table of size 100). 
+      All records are stored in these fixed locations. Collisions are handled with methods like 
+      linear probing or chaining.
+    </p>
+    <p class="analogy">
+      🗂️ Analogy: Think of a library with a fixed number of shelves. Each book has a preassigned shelf, 
+      and if two books belong on the same shelf, you need a way to stack them or find another slot.
+    </p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li><b>Overflow Problem:</b> If the number of records exceeds the table capacity, overflow occurs. ⚠️</li>
+      <li><b>Wasted Space:</b> If fewer records are stored than the table size, memory is wasted. 💾</li>
+    </ul>
+
+    <p>
+      Because of these limitations, <b>dynamic hashing</b> (like extendible or linear hashing) is more common in modern applications, 
+      allowing the table to grow or shrink based on the number of records.
+    </p>
+
+    <pre>
+// Example in C++: Static Hashing using an array
+const int SIZE = 10;
+int hashTable[SIZE] = {0};
+
+int hashFunction(int key) {
+    return key % SIZE; // Fixed range 0-9
+}
+
+void insert(int key) {
+    int index = hashFunction(key);
+    if (hashTable[index] == 0) {
+        hashTable[index] = key;
+    } else {
+        // Collision occurs → use linear probing or chaining
+    }
+}
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="colliison-hash.html">⬅ Back</a>
+      <a href="dynamic-hash.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

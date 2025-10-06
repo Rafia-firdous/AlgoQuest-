@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Types of Binary Trees</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Types of Binary Trees</header>
+
+  <div class="container">
+    <h2>1. Full Binary Tree</h2>
+    <p>
+      A <b>Full Binary Tree</b> is a tree where every node has either 0 or 2 children.  
+      No node has only one child.
+    </p>
+    <p class="analogy">Think of it as a family where parents either have two kids or none at all. 👨‍👩‍👧‍👦</p>
+
+    <h2>2. Complete Binary Tree</h2>
+    <p>
+      A <b>Complete Binary Tree</b> is a tree where all levels are fully filled,  
+      except possibly the last one. The last level is filled from left to right.
+    </p>
+    <p class="analogy">It’s like filling seats in a bus row by row from left to right. 🚌</p>
+
+    <h2>3. Perfect Binary Tree</h2>
+    <p>
+      A <b>Perfect Binary Tree</b> is a tree where all internal nodes have exactly two children,  
+      and all leaf nodes are at the same level.
+    </p>
+    <p class="analogy">This is the "perfectly balanced" tree—like a triangle made of blocks. 🔺</p>
+
+    <h2>4. Balanced Binary Tree</h2>
+    <p>
+      A <b>Balanced Binary Tree</b> is a tree where the height difference between the left  
+      and right subtrees of any node is at most 1.  
+      Examples: AVL Tree, Red-Black Tree.
+    </p>
+    <p class="analogy">It’s like stacking books evenly so the tower doesn’t lean too much. 📚</p>
+
+    <h2>5. Degenerate (or Skewed) Tree</h2>
+    <p>
+      A <b>Degenerate Tree</b> is a tree where every parent node has only one child.  
+      It behaves just like a linked list.
+    </p>
+    <p class="analogy">Imagine a single-file line of people instead of branching out. 🚶‍♂️🚶‍♀️</p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="prop-Btree.html">⬅ Back </a>
+      <a href="perfect-Btree.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌳 Complete Binary Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🌳 Complete Binary Tree</header>
+
+  <div class="container">
+    <h2>What is a Complete Binary Tree?</h2>
+    <p>
+      A <b>Complete Binary Tree</b> is a binary tree where all levels are completely filled, 
+      except possibly for the last level. The nodes on the last level are filled in 
+      <b>as far to the left as possible</b>.
+    </p>
+
+    <h2>The Two Main Rules</h2>
+    <ul>
+      <li>All levels must be completely filled, except possibly the last one.</li>
+      <li>The last level must be filled from left to right, with no gaps.</li>
+    </ul>
+
+    <p class="analogy">
+      Think of it like reading a book 📖. You finish each page (level) completely before moving to the next, 
+      and on the current page, you write from left to right without skipping any spots.
+    </p>
+
+    <h2>Why It's Important?</h2>
+    <p>
+      The structure of a Complete Binary Tree makes it very efficient to store in an <b>array</b>. 
+      This property forms the foundation of the <b>Heap</b> data structure, 
+      which is widely used in <b>priority queues</b> and sorting algorithms like <b>Heapsort</b>. ⚡
+    </p>
+
+    <h2>Example of a Complete Binary Tree ✅</h2>
+    <pre>
+        1
+      /   \
+     2     3
+    / \   /
+   4   5 6
+    </pre>
+    <p>✔ All levels are full except the last, and the last is filled left to right.</p>
+
+    <h2>Example of a Not Complete Binary Tree ❌</h2>
+    <pre>
+        1
+      /   \
+     2     3
+    / \     \
+   4   5     6
+    </pre>
+    <p>❌ Node <code>3</code> has a right child but no left child. This breaks the rule of filling from left to right.</p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="full-Btree.html">⬅ Back/a>
+      <a href="balanced-Btree.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

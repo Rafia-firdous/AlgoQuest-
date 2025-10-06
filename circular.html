@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Circular Linked List</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .diagram {
+      background: #3b006e;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Circular Linked List</header>
+
+  <div class="container">
+    <h2>What is a Circular Linked List?</h2>
+    <p>
+      A <b>circular linked list</b> is a linked list where the last node, instead of pointing to <code>null</code>, 
+      points back to the first node (<b>head</b>), forming a continuous loop.
+    </p>
+    <p class="analogy">
+      Think of it like a carousel 🎠. Once you reach the last horse, the next one is the very first one again, 
+      and you can keep going in a circle.
+    </p>
+
+    <h2>The Structure of a Circular Linked List</h2>
+    <ul>
+      <li><b>Node Structure:</b> Can be a standard singly or doubly linked node.</li>
+      <li><b>The Loop:</b> The <code>next</code> pointer of the very last node points to the head node.</li>
+      <li><b>No null End:</b> Unlike linear lists, there’s no <code>null</code> at the end. It’s an infinite loop.</li>
+    </ul>
+    <p>
+      The structure creates an unbroken path. If you keep following the <code>next</code> pointers, 
+      you will eventually return to where you started.
+    </p>
+
+    <h2>Example: A Turn-Based Game</h2>
+
+    <h3>1. Empty List</h3>
+    <div class="diagram">head → null</div>
+
+    <h3>2. Adding "Alice"</h3>
+    <div class="diagram">head → ["Alice" | next] → (points back to "Alice")</div>
+
+    <h3>3. Adding "Bob"</h3>
+    <div class="diagram">head → ["Alice"] → ["Bob"] → (points back to "Alice")</div>
+
+    <h3>4. Adding "Charlie"</h3>
+    <div class="diagram">head → ["Alice"] → ["Bob"] → ["Charlie"] → (points back to "Alice")</div>
+
+    <h2>Code Example</h2>
+    <pre>
+// Node Structure in C++
+class Node {
+public:
+    string data; // Player's name
+    Node* next;  // Pointer to the next player
+};
+
+// Building the List
+Node* head = new Node(); head->data = "Alice";
+Node* node2 = new Node(); node2->data = "Bob";
+Node* node3 = new Node(); node3->data = "Charlie";
+
+// Link them together to form the loop
+head->next = node2;
+node2->next = node3;
+node3->next = head; // Crucial step that makes it circular!
+    </pre>
+
+    <h2>Traversing the Player List</h2>
+    <p>
+      Traversing a circular list is different because you can’t check for <code>null</code>.  
+      Instead, you start at the head and stop when you get back to the head again.
+    </p>
+    <pre>
+// Check if the list is not empty
+if (head != nullptr) {
+    Node* currentNode = head;
+    do {
+        cout << currentNode->data << " takes a turn." << endl;
+        currentNode = currentNode->next; // Move to next player
+    } while (currentNode != head); // Stop when back at start
+}
+    </pre>
+
+    <h3>Output:</h3>
+    <pre>
+Alice takes a turn.
+Bob takes a turn.
+Charlie takes a turn.
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="doubly.html">⬅ Back </a>
+      <a href="Dcircular.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

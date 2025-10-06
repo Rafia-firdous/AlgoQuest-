@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📘 DSA AVL Tree Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .card h3 {
+      color: #b8f0ff;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+    .options input { margin-right: 10px; }
+    .options label:hover { background: #6a11cb; }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { background: #2575fc; }
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct { background: #2e7d32 !important; color: white; }
+    .wrong   { background: #c62828 !important; color: white; }
+    .note { color: #d0d0d0; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>📘 DSA AVL Tree Quiz</header>
+
+  <div class="container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#2575fc;">Reset Quiz</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="note">Tip: After submission, correct options are highlighted in green and any wrong choices you made are highlighted in red.</div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "What is the balance factor of a node in an AVL tree?", options: ["Height of left subtree", "Height of right subtree", "Height of left subtree − Height of right subtree", "Number of children"], ans: 2 },
+      { q: "Which property distinguishes an AVL tree from a regular BST?", options: ["Every node has exactly two children", "It is always a complete tree", "Balance factor of every node is –1, 0, or 1", "Nodes are stored in sorted arrays"], ans: 2 },
+      { q: "What type of tree is an AVL tree?", options: ["Binary Search Tree with balance condition", "Complete binary tree", "Heap", "General binary tree"], ans: 0 },
+      { q: "When is a rotation needed in an AVL tree?", options: ["After inserting a node that makes the tree unbalanced", "After deleting any node", "Only during traversal", "When a leaf is reached"], ans: 0 },
+      { q: "What is the worst-case height of an AVL tree with n nodes?", options: ["log n", "n", "√n", "n log n"], ans: 0 },
+      { q: "Which rotation is performed when a node is inserted into the left subtree of the left child?", options: ["Right rotation", "Left rotation", "Left-Right rotation", "Right-Left rotation"], ans: 0 },
+      { q: "Which rotation is performed when a node is inserted into the right subtree of the right child?", options: ["Left rotation", "Right rotation", "Right-Left rotation", "Left-Right rotation"], ans: 0 },
+      { q: "Which rotation is performed when a node is inserted into the right subtree of the left child?", options: ["Left rotation", "Right rotation", "Left-Right rotation", "Right-Left rotation"], ans: 2 },
+      { q: "Which rotation is performed when a node is inserted into the left subtree of the right child?", options: ["Right rotation", "Left rotation", "Right-Left rotation", "Left-Right rotation"], ans: 2 },
+      { q: "What is the time complexity of search, insert, or delete in an AVL tree?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], ans: 1 },
+      { q: "If the balance factor of a node is –2 and the balance factor of its right child is –1, which rotation is required?", options: ["Right rotation", "Left rotation", "Left-Right rotation", "Right-Left rotation"], ans: 1 },
+      { q: "After inserting nodes 10, 20, 30 in an empty AVL tree in that order, what is the root node after rebalancing?", options: ["10", "20", "30", "15"], ans: 1 },
+      { q: "Which traversal is used to verify that an AVL tree remains a BST after rotations?", options: ["Preorder", "Inorder", "Postorder", "Level-order"], ans: 1 },
+      { q: "What is the maximum number of rotations required to rebalance an AVL tree after a single insertion?", options: ["1", "2", "3", "4"], ans: 0 },
+      { q: "If a node has a balance factor of +2 and its left child has a balance factor of –1, which rotation should be performed?", options: ["Right rotation", "Left rotation", "Left-Right rotation", "Right-Left rotation"], ans: 2 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    function createQuizUI() {
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>Q${index + 1}. ${item.q}</h3>`;
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        item.options.forEach((opt, i) => {
+          const inputId = `q${index}_opt${i}`;
+          optionsDiv.innerHTML += `<label for="${inputId}"><input id="${inputId}" type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        card.appendChild(optionsDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    createQuizUI();
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const opts = document.getElementsByName("q" + index);
+        opts.forEach((opt, i) => {
+          const parent = opt.parentElement;
+          parent.classList.remove("correct", "wrong");
+          if (i === item.ans) parent.classList.add("correct");
+          if (opt.checked && i !== item.ans) parent.classList.add("wrong");
+        });
+        const userSelection = document.querySelector(`input[name="q${index}"]:checked`);
+        if (userSelection && parseInt(userSelection.value, 10) === item.ans) score++;
+      });
+      document.getElementById("result").innerHTML = `<h2>Your Score: ${score} / ${questions.length}</h2>`;
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+      document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.getElementById("result").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

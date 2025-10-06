@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📌 Double Pointers in C++</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📌 Double Pointers in C++</header>
+  <div class="container">
+
+    <h2>What is a Double Pointer?</h2>
+    <p>
+      A <b>double pointer</b> (pointer-to-a-pointer) is like a note that tells you where to find a treasure map. 🗺️
+    </p>
+    <p class="analogy">
+      A regular pointer is the treasure map—it holds the address of the treasure (data). A double pointer is the note—it holds the address of the treasure map. You follow directions twice: first the note to find the map, then the map to find the treasure. This is called <b>double indirection</b>.
+    </p>
+    <p>
+      Double pointers are commonly used when a function needs to change where a pointer in the calling scope is pointing. This is essential for tasks like dynamically allocating memory inside a function.
+    </p>
+
+    <h2>Code Example</h2>
+    <pre>
+#include &lt;iostream&gt;
+
+// Function that takes a double pointer
+void allocateMemory(int** pptr) {
+    *pptr = new int;    // Allocate memory
+    **pptr = 25;        // Set the value
+}
+
+int main() {
+    int* ptr = nullptr;  // Regular pointer
+
+    std::cout &lt;&lt; "Before calling function, ptr is: " &lt;&lt; ptr &lt;&lt; std::endl;
+
+    allocateMemory(&ptr); // Pass address of pointer
+
+    std::cout &lt;&lt; "After calling function, ptr is:  " &lt;&lt; ptr &lt;&lt; std::endl;
+    std::cout &lt;&lt; "The value of the treasure is:   " &lt;&lt; *ptr &lt;&lt; std::endl;
+
+    delete ptr;           // Free memory
+    ptr = nullptr;
+
+    return 0;
+}
+    </pre>
+
+    <h2>Output</h2>
+    <pre>
+Before calling function, ptr is: 0
+After calling function, ptr is:  0x1a2b3c4d   // Address may vary
+The value of the treasure is:   25
+    </pre>
+    <p class="analogy">
+      The function was able to modify the original pointer from <code>nullptr</code> to a valid memory address. This is impossible with only a regular pointer.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="function-pointer.html">⬅ Back</a>
+      <a href="implement-pointer.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

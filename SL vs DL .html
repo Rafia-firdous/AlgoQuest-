@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Singly vs Doubly Linked List</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .diagram {
+      background: #3b006e;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #7a00cc;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #5c0099;
+      color: #fff;
+    }
+
+    td {
+      background-color: #3b006e;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Singly vs Doubly Linked List</header>
+
+  <div class="container">
+    <h2>Main Difference</h2>
+    <p>
+      The main difference between a <b>singly</b> and a <b>doubly linked list</b> is the direction you can travel.  
+      A singly linked list is a one-way street 🚦, while a doubly linked list allows two-way traffic ↔️.
+    </p>
+    <p class="analogy">
+      This difference comes from the pointers stored in each node.
+    </p>
+
+    <h2>Node Structure</h2>
+
+    <h3>Singly Linked List Node</h3>
+    <div class="diagram">[ Data | Next ]</div>
+    <p>Contains two parts:</p>
+    <ul>
+      <li><b>data</b> - The value it holds.</li>
+      <li><b>next</b> - A pointer to the next node only.</li>
+    </ul>
+
+    <h3>Doubly Linked List Node</h3>
+    <div class="diagram">[ Prev | Data | Next ]</div>
+    <p>Contains three parts:</p>
+    <ul>
+      <li><b>prev</b> - Pointer to the previous node.</li>
+      <li><b>data</b> - The value it holds.</li>
+      <li><b>next</b> - Pointer to the next node.</li>
+    </ul>
+
+    <h2>Key Differences Explained</h2>
+    <ol>
+      <li>
+        <b>Traversal (Movement)</b><br>
+        <b>Singly:</b> Only forward from head to tail.<br>
+        <b>Doubly:</b> Forward and backward from any node.
+      </li>
+      <li>
+        <b>Memory Usage 🧠</b><br>
+        <b>Singly:</b> Less memory per node (one pointer).<br>
+        <b>Doubly:</b> More memory per node (two pointers).
+      </li>
+      <li>
+        <b>Deletion of a Node 🗑️</b><br>
+        <b>Singly:</b> Must find previous node to delete.<br>
+        <b>Doubly:</b> Can directly reroute pointers using prev link.
+      </li>
+      <li>
+        <b>Implementation Complexity</b><br>
+        <b>Singly:</b> Simpler, fewer pointers to manage.<br>
+        <b>Doubly:</b> More complex, more pointers to update.
+      </li>
+    </ol>
+
+    <h2>Summary Table</h2>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>Singly Linked List</th>
+        <th>Doubly Linked List</th>
+      </tr>
+      <tr>
+        <td>Pointers per Node</td>
+        <td>1 (next)</td>
+        <td>2 (prev, next)</td>
+      </tr>
+      <tr>
+        <td>Traversal Direction</td>
+        <td>Forward only</td>
+        <td>Forward & Backward</td>
+      </tr>
+      <tr>
+        <td>Memory per Node</td>
+        <td>Less</td>
+        <td>More</td>
+      </tr>
+      <tr>
+        <td>Deletion Ease</td>
+        <td>Harder (requires traversal)</td>
+        <td>Easier (direct access to previous)</td>
+      </tr>
+      <tr>
+        <td>Complexity</td>
+        <td>Simpler</td>
+        <td>More Complex</td>
+      </tr>
+    </table>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="Dcircular.html">⬅ Back </a>
+      <a href="time and space LL.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

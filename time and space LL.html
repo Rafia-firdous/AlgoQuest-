@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Linked List: Time & Space Complexity</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #7a00cc;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #5c0099;
+      color: #fff;
+    }
+
+    td {
+      background-color: #3b006e;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🧠 Linked List: Time & Space Complexity</header>
+
+  <div class="container">
+
+    <h2>Time Complexity of Linked List Operations</h2>
+    <p class="analogy">
+      Think of a linked list like a line of people waiting for tickets 🎟️.  
+      Depending on how you interact (head, tail, or middle), it takes different time to reach your person.
+    </p>
+
+    <table>
+      <tr>
+        <th>Operation</th>
+        <th>Singly Linked List</th>
+        <th>Doubly Linked List</th>
+        <th>Explanation</th>
+      </tr>
+      <tr>
+        <td>Access (get)</td>
+        <td>O(n)</td>
+        <td>O(n)</td>
+        <td>Must traverse from head to desired index. No direct access like arrays.</td>
+      </tr>
+      <tr>
+        <td>Search</td>
+        <td>O(n)</td>
+        <td>O(n)</td>
+        <td>Linear search required since elements are not indexed.</td>
+      </tr>
+      <tr>
+        <td>Insert at head</td>
+        <td>O(1)</td>
+        <td>O(1)</td>
+        <td>Just update pointers; no traversal needed.</td>
+      </tr>
+      <tr>
+        <td>Insert at tail</td>
+        <td>O(n)</td>
+        <td>O(1) (with tail pointer)</td>
+        <td>Without tail pointer, traversal to end needed in singly list.</td>
+      </tr>
+      <tr>
+        <td>Insert at index</td>
+        <td>O(n)</td>
+        <td>O(n)</td>
+        <td>Traverse to index, then insert.</td>
+      </tr>
+      <tr>
+        <td>Delete at head</td>
+        <td>O(1)</td>
+        <td>O(1)</td>
+        <td>Move head pointer to next node.</td>
+      </tr>
+      <tr>
+        <td>Delete at tail</td>
+        <td>O(n)</td>
+        <td>O(1) (with tail pointer)</td>
+        <td>Must traverse to second-last node in singly list.</td>
+      </tr>
+      <tr>
+        <td>Delete at index</td>
+        <td>O(n)</td>
+        <td>O(n)</td>
+        <td>Traverse to index, then update pointers.</td>
+      </tr>
+    </table>
+
+    <h2>Space Complexity</h2>
+    <p class="analogy">
+      Memory usage is like the luggage each node carries 🎒. Doubly nodes carry a little extra weight (prev pointer).
+    </p>
+
+    <ul>
+      <li><b>Singly Linked List:</b> Each node stores data + one pointer → O(n) space for n nodes.</li>
+      <li><b>Doubly Linked List:</b> Each node stores data + two pointers (prev and next) → Still O(n), but slightly more overhead.</li>
+    </ul>
+
+    <h2>Space Complexity Summary</h2>
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>Space Complexity</th>
+        <th>Notes</th>
+      </tr>
+      <tr>
+        <td>Singly Linked List</td>
+        <td>O(n)</td>
+        <td>One pointer per node</td>
+      </tr>
+      <tr>
+        <td>Doubly Linked List</td>
+        <td>O(n)</td>
+        <td>Two pointers per node</td>
+      </tr>
+    </table>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="SL vs DL .html">⬅ Back </a>
+      <a href="Quiz on LL.html">Next ➡ </a>
+    </div>
+
+  </div>
+</body>
+</html>

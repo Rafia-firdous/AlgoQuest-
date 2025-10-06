@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Undirected Graph</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Undirected Graph</header>
+  <div class="container">
+    <h2>What is an Undirected Graph?</h2>
+    <p>An undirected graph is a type of graph where all the connections (edges) between nodes (vertices) are two-way. If there's an edge connecting vertex A to vertex B, it automatically means that B is also connected to A. 🔄</p>
+
+    <h2>Key Concepts</h2>
+    <ul>
+      <li><b>Two-Way Edges:</b> The connections don't have a direction. An edge between A and B is represented as an unordered pair {A, B}, which is the same as {B, A}. ↔️</li>
+      <li><b>Symmetric Relationship:</b> The core idea is mutuality. For example, a friendship on Facebook: if you are friends with someone, they are also friends with you. 👥</li>
+      <li><b>Degree of a Vertex:</b> The degree of a vertex is the number of edges connected to it. 📊</li>
+    </ul>
+
+    <h2>How It's Represented</h2>
+    <ul>
+      <li><b>Adjacency Matrix:</b> The matrix is symmetric across its main diagonal. If matrix[i][j] is 1 (edge exists), then matrix[j][i] is also 1. 🟩</li>
+      <li><b>Adjacency List:</b> If vertex B is in the adjacency list of vertex A, then vertex A must also be in the adjacency list of vertex B. 📋</li>
+    </ul>
+
+    <h2>Real-World Examples</h2>
+    <ul>
+      <li><b>Social Networks:</b> Modeling friendships on platforms like Facebook or LinkedIn. 🌐</li>
+      <li><b>Computer Networks:</b> Representing a network of computers that can freely communicate with each other. 💻</li>
+      <li><b>Road Maps:</b> Cities connected by two-way roads. 🛣️</li>
+      <li><b>Molecular Structures:</b> Atoms connected by chemical bonds. ⚛️</li>
+    </ul>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="intro-graph.html">⬅ Back</a>
+      <a href="directed-graph.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

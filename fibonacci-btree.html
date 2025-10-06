@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Fibonacci Tree</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Fibonacci Tree</header>
+
+  <div class="container">
+    <h2>What is a Fibonacci Tree?</h2>
+    <p>
+      A Fibonacci tree is a special type of binary tree whose structure is recursively defined based on the Fibonacci sequence. It is mainly used in the analysis of algorithms like Fibonacci heaps and some search algorithms. 📈
+    </p>
+
+    <h2>Rule of Construction</h2>
+    <p>
+      A Fibonacci tree of order <b>n</b>, denoted as F<sub>n</sub>, is built using the two preceding Fibonacci trees:
+    </p>
+    <ul>
+      <li><b>Base Cases:</b>
+        <ul>
+          <li>F<sub>0</sub> is an empty tree (0 nodes).</li>
+          <li>F<sub>1</sub> is a single node.</li>
+        </ul>
+      </li>
+      <li><b>Recursive Step:</b> For n &gt; 1, F<sub>n</sub> is built by taking a root node, attaching F<sub>n−1</sub> as its left child, and F<sub>n−2</sub> as its right child.</li>
+    </ul>
+
+    <h2>Visualizing the First Trees</h2>
+    <ul>
+      <li>F<sub>0</sub>: (empty)</li>
+      <li>F<sub>1</sub>: A single node</li>
+      <li>F<sub>2</sub>: Root with F<sub>1</sub> as left child, F<sub>0</sub> as right child</li>
+      <li>F<sub>3</sub>: Root with F<sub>2</sub> as left child, F<sub>1</sub> as right child</li>
+      <li>F<sub>4</sub>: Root with F<sub>3</sub> as left child, F<sub>2</sub> as right child</li>
+    </ul>
+
+    <h2>Key Property</h2>
+    <p class="analogy">
+      The number of nodes in F<sub>n</sub> is <b>F<sub>n+2</sub> − 1</b>, where F<sub>n+2</sub> is the (n+2)<sup>th</sup> Fibonacci number. For example, F<sub>4</sub> has F<sub>6</sub> − 1 = 8 − 1 = 7 nodes. 🔢
+    </p>
+
+    <h2>Example Diagram</h2>
+    <pre>
+F0: (empty)
+
+F1: [•]
+
+F2:   [•]
+      /
+    [•]
+
+F3:       [•]
+         /   \
+      [•]    [•]
+
+F4:            [•]
+             /     \
+         [•]       [•]
+        /   \
+     [•]     [•]
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="infinite-Btree.html">⬅ Back</a>
+      <a href="quiz[Btree].html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

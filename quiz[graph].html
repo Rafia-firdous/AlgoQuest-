@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📘 DSA Graph Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    }
+    .card h3 {
+      color: #b8f0ff;
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+      user-select: none;
+    }
+    .options input { margin-right: 10px; }
+    .options label:hover { background: #6a11cb; }
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    button:hover { background: #2575fc; }
+    #result {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct { background: #2e7d32 !important; color: white; }
+    .wrong   { background: #c62828 !important; color: white; }
+    .note { color: #d0d0d0; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>📘 DSA Graph Quiz</header>
+
+  <div class="container">
+    <form id="quizForm"></form>
+
+    <div class="controls">
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+      <button type="button" onclick="resetQuiz()" style="background:#2575fc;">Reset Quiz</button>
+      <div id="result"></div>
+    </div>
+
+    <div class="note">Tip: After submission, correct options are highlighted in green and any wrong choices you made are highlighted in red.</div>
+  </div>
+
+  <script>
+    const questions = [
+      // Easy 1–5
+      { q: "What is a graph in data structures?", options: ["A linear data structure", "A hierarchical structure", "A set of vertices connected by edges", "A type of array"], ans: 2 },
+      { q: "In an undirected graph, an edge (u, v) implies:", options: ["Edge from u to v only", "Edge from v to u only", "Edge from u to v and v to u", "No edge exists"], ans: 2 },
+      { q: "Which of the following is used to represent a graph?", options: ["Array", "Linked list", "Adjacency matrix", "Stack"], ans: 2 },
+      { q: "The degree of a vertex in an undirected graph is:", options: ["Number of outgoing edges", "Number of incoming edges", "Number of incident edges", "Always zero"], ans: 2 },
+      { q: "A graph with no cycles is called:", options: ["Connected graph", "Cyclic graph", "Tree", "Complete graph"], ans: 2 },
+
+      // Medium 6–10
+      { q: "In a directed graph, the sum of indegrees of all vertices equals:", options: ["Number of vertices", "Number of edges", "Twice the number of edges", "Number of connected components"], ans: 1 },
+      { q: "BFS (Breadth-First Search) uses which data structure internally?", options: ["Stack", "Queue", "Priority Queue", "Linked List"], ans: 1 },
+      { q: "DFS (Depth-First Search) uses which data structure internally?", options: ["Queue", "Stack", "Heap", "Graph"], ans: 1 },
+      { q: "Which of the following graphs contains a path from every vertex to every other vertex?", options: ["Tree", "Connected graph", "Cyclic graph", "DAG"], ans: 1 },
+      { q: "In an adjacency matrix representation, the space complexity for a graph with V vertices is:", options: ["O(V)", "O(V + E)", "O(V^2)", "O(E^2)"], ans: 2 },
+
+      // Hard 11–15
+      { q: "What is the time complexity of BFS on a graph with V vertices and E edges using adjacency list?", options: ["O(V)", "O(E)", "O(V + E)", "O(V * E)"], ans: 2 },
+      { q: "A graph with weighted edges can be efficiently handled using which algorithm to find the shortest path from a source?", options: ["DFS", "BFS", "Dijkstra’s algorithm", "Prim’s algorithm"], ans: 2 },
+      { q: "In a graph, a cycle can be detected using which of the following?", options: ["BFS or DFS", "Heap", "Stack only", "Queue only"], ans: 0 },
+      { q: "Which of the following is true for a DAG (Directed Acyclic Graph)?", options: ["It has at least one cycle", "It can be topologically sorted", "It must be connected", "All vertices have the same degree"], ans: 1 },
+      { q: "The minimum spanning tree (MST) of a connected weighted graph can be found using:", options: ["Dijkstra’s algorithm", "Prim’s algorithm", "BFS", "DFS"], ans: 1 }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+
+    function createQuizUI() {
+      questions.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3>Q${index + 1}. ${item.q}</h3>`;
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        item.options.forEach((opt, i) => {
+          const inputId = `q${index}_opt${i}`;
+          optionsDiv.innerHTML += `<label for="${inputId}"><input id="${inputId}" type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+        });
+        card.appendChild(optionsDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    createQuizUI();
+
+    function checkAnswers() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const opts = document.getElementsByName("q" + index);
+        opts.forEach((opt, i) => {
+          const parent = opt.parentElement;
+          parent.classList.remove("correct", "wrong");
+          if (i === item.ans) parent.classList.add("correct");
+          if (opt.checked && i !== item.ans) parent.classList.add("wrong");
+        });
+        const userSelection = document.querySelector(`input[name="q${index}"]:checked`);
+        if (userSelection && parseInt(userSelection.value, 10) === item.ans) score++;
+      });
+      document.getElementById("result").innerHTML = `<h2>Your Score: ${score} / ${questions.length}</h2>`;
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(inp => inp.checked = false);
+      document.querySelectorAll('.options label').forEach(l => l.classList.remove('correct', 'wrong'));
+      document.getElementById("result").innerHTML = "";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

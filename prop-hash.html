@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 Properties of Hash Table</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📋 Properties of Hash Table</header>
+  <div class="container">
+
+    <h2>1. Key-Value Pair Storage</h2>
+    <p>
+      A hash table stores data as <b>key-value pairs</b>.  
+      Each value is accessed using its unique key.
+    </p>
+    <p class="analogy">Example: In a phone book, the key is a person's name, and the value is their phone number. ☎️</p>
+
+    <h2>2. Uses a Hash Function</h2>
+    <p>
+      The <b>hash function</b> maps a key to a numerical index (hash code) in the array.
+    </p>
+    <ul>
+      <li><b>Deterministic:</b> The same key always produces the same hash index.</li>
+      <li>Maps keys → buckets for fast data storage.</li>
+    </ul>
+
+    <h2>3. Fast Average-Case Time Complexity</h2>
+    <p>
+      The main advantage of hash tables is speed:  
+      insertion, deletion, and searching all run in <b>O(1)</b> on average.
+    </p>
+    <p class="analogy">It’s like knowing the exact shelf number for a book in a massive library, so you never waste time searching. 📚</p>
+
+    <h2>4. Collision Handling</h2>
+    <p>
+      Sometimes two keys produce the same index, called a <b>collision</b>.  
+      Hash tables handle this using:
+    </p>
+    <ul>
+      <li><b>Chaining:</b> Store multiple key-value pairs in a linked list inside the same bucket.</li>
+      <li><b>Open Addressing:</b> If a slot is full, probe the next available slot.</li>
+    </ul>
+
+    <h2>5. Dynamic Sizing (Load Factor)</h2>
+    <p>
+      Hash tables monitor their <b>load factor</b> (ratio of filled buckets to total buckets).  
+      When it grows too large, the table <b>resizes</b> (usually doubles its size) and <b>rehashes</b> all elements.
+    </p>
+    <p class="analogy">This is like adding more shelves to a library when books start to overflow 📖.</p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="intro-hash.html">⬅ Back</a>
+      <a href="adv-hash.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

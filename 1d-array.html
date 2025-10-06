@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1️⃣ One-Dimensional Array</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+      background: #3b006e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #d1b3ff;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #5c0099;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #330066;
+    }
+
+    tr:hover {
+      background: #4d0099;
+      transition: 0.3s;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>1️⃣ One-Dimensional Array</header>
+
+  <div class="container">
+    <h2>What is a 1D Array?</h2>
+    <p>
+      A 1-dimensional (1D) array is the simplest type of array, organized as a single, straight list of elements.
+      Think of it like a train, where each carriage holds one item, and they are all connected in one line. 🚂
+    </p>
+    <p class="analogy">
+      Analogy: Imagine a row of numbered school lockers. You have one row (the dimension), and each locker has a unique number (the index) to help you find what's inside (the element).
+    </p>
+
+    <h2>Visual Example</h2>
+    <table>
+      <tr>
+        <th>Element</th>
+        <td>Mon</td>
+        <td>Tue</td>
+        <td>Wed</td>
+        <td>Thu</td>
+        <td>Fri</td>
+        <td>Sat</td>
+        <td>Sun</td>
+      </tr>
+      <tr>
+        <th>Index</th>
+        <td>0</td>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+    </table>
+    <p>To get "Wed", you'd use <b>index 2</b>.</p>
+
+    <h2>How to Use a 1D Array</h2>
+    <p>
+      Since it's a simple list, you only need one index to access any element.
+    </p>
+
+    <h3>Declaration and Access (Simple Code Example)</h3>
+    <pre>
+// Create a 1D array named 'days' with 7 elements
+days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+// Access elements
+days[0]  // Gets "Mon"
+days[4]  // Gets "Fri"
+    </pre>
+
+    <h2>When to Use a 1D Array</h2>
+    <ul>
+      <li>A list of student names in a class.</li>
+      <li>The daily temperatures for a week. 🌡️</li>
+      <li>A shopping list of items. 🛒</li>
+      <li>The scores of a player in a game.</li>
+    </ul>
+
+    <p>
+      In summary, if your data can be organized in a single, ordered list, a 1-dimensional array is the tool you need.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="properties.html">⬅ Back</a>
+      <a href="2d-array.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📘 DSA Queue Quiz</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b40);
+      margin: 0;
+      padding: 0;
+      color: white;
+    }
+    header {
+      background: #6a11cb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 3px solid #2575fc;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .card {
+      background: #2f2f45;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .card h3 {
+      color: #00c6ff;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .options label {
+      display: block;
+      background: #3b3b5c;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .options input {
+      margin-right: 10px;
+    }
+    .options label:hover {
+      background: #6a11cb;
+    }
+    button {
+      background: #6a11cb;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 15px 5px 15px 0;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #2575fc;
+    }
+    #result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #1e1e2f;
+    }
+    .correct {
+      background: #2e7d32 !important;
+      color: white;
+    }
+    .wrong {
+      background: #c62828 !important;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<header>📘 DSA Queue Quiz</header>
+
+<div class="container">
+  <form id="quizForm"></form>
+  <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+  <button type="button" onclick="resetQuiz()">Reset Quiz</button>
+  <div id="result"></div>
+</div>
+
+<script>
+const questions = [
+  // Easy (1-5)
+  {q:"What is a queue in data structures?", options:["A stack that follows LIFO","A linear data structure following FIFO","A tree structure","A hash table"], ans:1},
+  {q:"Which operation adds an element to a queue?", options:["Push","Pop","Enqueue","Dequeue"], ans:2},
+  {q:"Which operation removes an element from a queue?", options:["Enqueue","Pop","Dequeue","Push"], ans:2},
+  {q:"What is the output after these operations?\nQueue q; q.enqueue(10); q.enqueue(20); q.dequeue();", options:["10 remains in queue","20 remains in queue","Queue is empty","30 remains"], ans:0},
+  {q:"In a simple queue, if 5 elements are inserted and 2 removed, how many remain?", options:["2","3","5","0"], ans:1},
+
+  // Medium (6-10)
+  {q:"Which data structure efficiently implements a priority queue?", options:["Stack","Linked List","Heap","Array"], ans:2},
+  {q:"Circular queue is useful because:", options:["It allows FIFO","It avoids wasting memory","It allows LIFO","It stores keys"], ans:1},
+  {q:"Output of the sequence: enqueue 5, enqueue 10, enqueue 15, dequeue, enqueue 20", options:["5,10,15,20","10,15,20","15,20,10","20,15,10"], ans:1},
+  {q:"In a queue implemented using an array, the front pointer moves:", options:["Always backward","Always forward","Randomly","Stays fixed"], ans:1},
+  {q:"Which of the following is not a queue type?", options:["Circular queue","Double-ended queue","Priority queue","Binary queue"], ans:3},
+
+  // Hard (11-15)
+  {q:"Time complexity of enqueue in a circular queue using array is:", options:["O(1)","O(n)","O(log n)","O(n^2)"], ans:0},
+  {q:"How is a queue implemented efficiently using two stacks?", options:["One stack for push, one for pop","Both stacks for enqueue","Both stacks for dequeue","Only one stack is used"], ans:0},
+  {q:"In a priority queue, if two elements have same priority, the element inserted first is served first. This is called:", options:["FIFO property","LIFO property","Random","Circular order"], ans:0},
+  {q:"Which operation in double-ended queue allows inserting at both ends?", options:["enqueueFront and enqueueRear","push and pop","enqueue only","dequeue only"], ans:0},
+  {q:"For a queue implemented using a linked list, the dequeue operation has time complexity:", options:["O(n)","O(1)","O(log n)","O(n log n)"], ans:1}
+];
+
+const quizForm = document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+  let card = document.createElement("div");
+  card.className="card";
+  card.innerHTML=`<h3>Q${index+1}. ${item.q}</h3>`;
+  let optionsDiv=document.createElement("div");
+  optionsDiv.className="options";
+  item.options.forEach((opt,i)=>{
+    optionsDiv.innerHTML+=`<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`;
+  });
+  card.appendChild(optionsDiv);
+  quizForm.appendChild(card);
+});
+
+function checkAnswers(){
+  let score=0;
+  questions.forEach((item,index)=>{
+    let options=document.getElementsByName("q"+index);
+    options.forEach((opt,i)=>{
+      let parent=opt.parentElement;
+      parent.classList.remove("correct","wrong");
+      if(i===item.ans) parent.classList.add("correct");
+      if(opt.checked && i!==item.ans) parent.classList.add("wrong");
+    });
+    let userAns=document.querySelector(`input[name="q${index}"]:checked`);
+    if(userAns && parseInt(userAns.value)===item.ans) score++;
+  });
+  document.getElementById("result").innerHTML=`<h2>Your Score: ${score} / ${questions.length}</h2>`;
+}
+
+function resetQuiz(){
+  const allInputs=document.querySelectorAll('input[type="radio"]');
+  allInputs.forEach(input=>input.checked=false);
+  const allLabels=document.querySelectorAll('.options label');
+  allLabels.forEach(label=>label.classList.remove('correct','wrong'));
+  document.getElementById("result").innerHTML="";
+}
+</script>
+
+</body>
+</html>

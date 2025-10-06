@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔑 Hash Collision Techniques</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔑 Hash Collision Techniques</header>
+
+  <div class="container">
+    <h2>What is a Hash Collision?</h2>
+    <p>
+      A <b>hash collision</b> occurs when two different keys produce the exact same hash index in a hash table. 
+      Since two different values cannot be stored in the same single slot, the hash table needs a strategy 
+      to handle this situation.
+    </p>
+
+    <h2>Why Do Collisions Happen?</h2>
+    <p>
+      Collisions are a normal part of how hash tables work. A hash function takes a key from a potentially 
+      infinite set of inputs and maps it to a finite number of slots in an array. Because there are more possible 
+      keys than slots, it's inevitable that some keys will map to the same slot.
+    </p>
+    <p class="analogy">
+      🔒 Analogy: Just like in a room of 367 people, at least two people will share a birthday, 
+      some keys in a hash table are bound to collide.
+    </p>
+
+    <h2>How to Handle Collisions</h2>
+    <p>There are two primary strategies for resolving hash collisions:</p>
+
+    <h3>1. Separate Chaining</h3>
+    <p>
+      Each bucket in the array stores a pointer to another data structure (usually a linked list). 
+      When a collision occurs, the new key-value pair is simply added to the list at that index.
+    </p>
+    <p class="analogy">
+      🧥 Analogy: Imagine a coat check room where multiple coats share the same ticket number. 
+      All coats with that number hang on the same hook.
+    </p>
+    <pre>
+// Example in C++ (Separate Chaining)
+vector<list<pair<int, string>>> hashTable(size);
+
+int hashFunction(int key) {
+    return key % size;
+}
+
+void insert(int key, string value) {
+    int index = hashFunction(key);
+    hashTable[index].push_back({key, value});
+}
+    </pre>
+
+    <h3>2. Open Addressing (Probing)</h3>
+    <p>
+      Here, all key-value pairs are stored directly in the main array. When a collision occurs, 
+      the algorithm probes for the next empty slot.
+    </p>
+    <ul>
+      <li><b>Linear Probing:</b> Check the next slot (index + 1, index + 2, ...).</li>
+      <li><b>Quadratic Probing:</b> Check slots at quadratic intervals (index + 1², index + 2², ...).</li>
+      <li><b>Double Hashing:</b> Use a second hash function to calculate the step size for probing.</li>
+    </ul>
+    <pre>
+// Example in C++ (Linear Probing)
+string hashTable[size];
+int hashFunction(int key) { return key % size; }
+
+void insert(int key, string value) {
+    int index = hashFunction(key);
+    while (!hashTable[index].empty()) {
+        index = (index + 1) % size; // linear probing
+    }
+    hashTable[index] = value;
+}
+    </pre>
+
+    <p class="analogy">
+      🔄 Analogy: If your parking spot is taken, you drive to the next available one until you find an empty space.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="time-hash.html">⬅ Back</a>
+      <a href="static-hash.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

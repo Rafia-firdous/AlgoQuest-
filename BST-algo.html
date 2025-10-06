@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Binary Search Tree Operations</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    h3 {
+      color: #ff99ff;
+      margin-top: 15px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Binary Search Tree Operations</header>
+  <div class="container">
+    <h2>Golden Rule of a BST</h2>
+    <p>
+      For any node in a BST:
+    </p>
+    <ul>
+      <li>All values in its <b>left subtree</b> are less than the node's value.</li>
+      <li>All values in its <b>right subtree</b> are greater than the node's value.</li>
+    </ul>
+    <p class="analogy">Think of it as a self-sorting filing system. 📂</p>
+
+    <h2>Main Algorithms (Operations)</h2>
+
+    <h3>1. Searching (How to Find a Number)</h3>
+    <p>Searching is like a "higher or lower" guessing game:</p>
+    <pre>
+Goal: Find 40.
+
+Start at root (50): 40 < 50 👉 go left.
+Arrive at node 30: 40 > 30 👉 go right.
+Arrive at node 40: Found it! 🎉
+    </pre>
+    <p class="analogy">Each step cuts the items to check in half → very efficient!</p>
+
+    <h3>2. Insertion (How to Add a Number)</h3>
+    <p>Follow the same path as searching until an empty spot is found:</p>
+    <pre>
+Goal: Insert 65.
+
+Start at root (50): 65 > 50 👉 go right.
+Arrive at node 70: 65 < 70 👉 go left.
+Arrive at node 60: 65 > 60 👉 go right.
+Place 65 in the empty spot (right child of 60).
+    </pre>
+
+    <h3>3. Deletion (How to Remove a Number)</h3>
+    <p>Three cases to consider:</p>
+    <ul>
+      <li><b>Case 1: Leaf Node (no children)</b><br>
+          Example: 20 → Simply remove the node.
+      </li>
+      <li><b>Case 2: Node with One Child</b><br>
+          Example: 80 (child 85) → Connect parent directly to the child. 70 now points to 85.
+      </li>
+      <li><b>Case 3: Node with Two Children</b><br>
+          Example: 30 → Find in-order successor (smallest in right subtree, 40), replace 30 with 40, then delete the original 40 node.
+      </li>
+    </ul>
+    <p class="analogy">This ensures the "left is less, right is more" rule stays intact. ✅</p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="rule-BST.html">⬅ back</a>
+      <a href="adv-BST.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Doubly Linked List</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    .diagram {
+      background: #3b006e;
+      padding: 10px;
+      border-radius: 8px;
+      font-family: monospace;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 15px 0;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Doubly Linked List</header>
+
+  <div class="container">
+    <h2>What is a Doubly Linked List?</h2>
+    <p>
+      A <b>doubly linked list</b> is like a normal linked list but with a twist — each node has two pointers:  
+      one pointing to the <b>next</b> node and one pointing to the <b>previous</b> node.
+    </p>
+    <p class="analogy">
+      Think of it like your web browser history. You can click the "back" button to go to the previous page 
+      and the "forward" button to move ahead. 🌐
+    </p>
+
+    <h2>The Building Block: The Doubly Node</h2>
+    <ul>
+      <li><b>Previous:</b> A pointer to the node that comes before. 👈</li>
+      <li><b>Data:</b> The actual information stored (e.g., song name). 📦</li>
+      <li><b>Next:</b> A pointer to the node that comes after. 👉</li>
+    </ul>
+    <p>
+      For the first node (head), <code>prev = null</code>.  
+      For the last node (tail), <code>next = null</code>.
+    </p>
+
+    <h2>Example: A Music Playlist</h2>
+
+    <h3>1. Empty Playlist</h3>
+    <div class="diagram">head → null, tail → null</div>
+
+    <h3>2. Adding "Song A"</h3>
+    <div class="diagram">head & tail → [null | "Song A" | null]</div>
+
+    <h3>3. Adding "Song B"</h3>
+    <div class="diagram">head → ["Song A"] ⇆ ["Song B"] ← tail</div>
+
+    <h3>4. Adding "Song C"</h3>
+    <div class="diagram">head → ["Song A"] ⇆ ["Song B"] ⇆ ["Song C"] ← tail</div>
+
+    <h2>Code Example</h2>
+    <pre>
+// Node structure in C++
+class Node {
+public:
+    string data;   // The song title
+    Node* prev;    // Pointer to previous node
+    Node* next;    // Pointer to next node
+};
+    </pre>
+
+    <h3>Forward Traversal (Head → Tail)</h3>
+    <pre>
+Node* currentNode = head;
+while (currentNode != nullptr) {
+    cout << currentNode->data << endl;
+    currentNode = currentNode->next;
+}
+
+// Output:
+// Song A
+// Song B
+// Song C
+    </pre>
+
+    <h3>Backward Traversal (Tail → Head)</h3>
+    <pre>
+Node* currentNode = tail;
+while (currentNode != nullptr) {
+    cout << currentNode->data << endl;
+    currentNode = currentNode->prev;
+}
+
+// Output:
+// Song C
+// Song B
+// Song A
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="singly.html">⬅ Back </a>
+      <a href="circular.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

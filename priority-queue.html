@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Priority Queue</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Priority Queue</header>
+  <div class="container">
+
+    <h2>What is a Priority Queue?</h2>
+    <p>
+      A priority queue is a special type of queue where elements are removed based on <b>priority</b>, not arrival order.  
+      Think of it like an <b>emergency room</b> at a hospital. Patients are treated based on severity, not arrival time. 🏥
+    </p>
+
+    <h2>The Main Rule</h2>
+    <p>
+      <b>Highest Priority First:</b> The most important item is always removed first.
+    </p>
+
+    <h2>Operations</h2>
+    <ul>
+      <li><b>ENQUEUE (Add):</b> Insert the element in the queue based on its priority.</li>
+      <li><b>DEQUEUE (Remove):</b> Always remove the element with the highest priority from the front.</li>
+    </ul>
+
+    <h2>Step-by-Step Example</h2>
+    <p>Lower number = Higher priority (more critical condition).</p>
+
+    <h3>1. ENQUEUE("Patient C", priority=3)</h3>
+    <pre>
+Queue: [ C(3) ]
+    </pre>
+
+    <h3>2. ENQUEUE("Patient A", priority=1)</h3>
+    <pre>
+'A' has higher priority than 'C', goes to the front:
+
+Queue: [ A(1), C(3) ]
+    </pre>
+
+    <h3>3. ENQUEUE("Patient B", priority=2)</h3>
+    <pre>
+'B' priority between 'A' and 'C', inserted in the middle:
+
+Queue: [ A(1), B(2), C(3) ]
+    </pre>
+
+    <h3>4. DEQUEUE a Patient</h3>
+    <pre>
+Remove FRONT (highest priority): Patient A
+
+Queue: [  , B(2), C(3) ]
+    </pre>
+
+    <h2>Common Uses of Priority Queues</h2>
+    <ul>
+      <li><b>Operating Systems:</b> Scheduling processes for CPU execution.</li>
+      <li><b>Networking:</b> Routers prioritize critical data packets.</li>
+      <li><b>Pathfinding Algorithms:</b> Like Dijkstra’s algorithm to find shortest paths.</li>
+    </ul>
+
+    <p class="analogy">
+      Just like an emergency room, the most critical tasks are always handled first. 🚑
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="circular-queue.html">⬅ Back</a>
+      <a href="doublyended-queue.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

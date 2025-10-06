@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2️⃣ Two-Dimensional Array</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+      background: #3b006e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #d1b3ff;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background: #5c0099;
+      color: #fff;
+    }
+
+    tr:nth-child(even) {
+      background: #330066;
+    }
+
+    tr:hover {
+      background: #4d0099;
+      transition: 0.3s;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>2️⃣ Two-Dimensional Array</header>
+
+  <div class="container">
+    <h2>What is a 2D Array?</h2>
+    <p>
+      A 2-dimensional (2D) array is like a grid or a table, with data organized into rows and columns.
+      Think of it as an "array of arrays," where each element of the main array is itself another array.
+    </p>
+    <p class="analogy">
+      You can imagine it like a spreadsheet, a chessboard, or a calendar. 🗓️
+    </p>
+
+    <h2>How it Works</h2>
+    <p>
+      While a 1D array is a single list of items, a 2D array is a collection of lists. To find an element, you need two indices:
+    </p>
+    <ul>
+      <li>The <b>row index</b> (which row it’s in).</li>
+      <li>The <b>column index</b> (which column it’s in).</li>
+    </ul>
+    <p class="analogy">Both indices start from 0.</p>
+
+    <h2>Visual Example</h2>
+    <table>
+      <tr>
+        <th></th>
+        <th>Column 0</th>
+        <th>Column 1</th>
+        <th>Column 2</th>
+      </tr>
+      <tr>
+        <th>Row 0</th>
+        <td>X</td>
+        <td>O</td>
+        <td>X</td>
+      </tr>
+      <tr>
+        <th>Row 1</th>
+        <td>O</td>
+        <td>X</td>
+        <td> </td>
+      </tr>
+      <tr>
+        <th>Row 2</th>
+        <td>O</td>
+        <td> </td>
+        <td>O</td>
+      </tr>
+    </table>
+    <p>To get the center element, go to <b>Row 1, Column 1</b> → 'X'.</p>
+
+    <h2>Declaration and Access (Simple Code Example)</h2>
+    <pre>
+// Create a 2D array (as a list of lists)
+ticTacToe = [
+  ['X', 'O', 'X'],  // Row 0
+  ['O', 'X', ' '],  // Row 1
+  ['O', ' ', 'O']   // Row 2
+]
+
+// Access elements
+ticTacToe[0][0]  // Top-left 'X'
+ticTacToe[1][1]  // Center 'X'
+ticTacToe[2][0]  // Bottom-left 'O'
+    </pre>
+
+    <h2>When to Use a 2D Array</h2>
+    <ul>
+      <li>Game boards (chess, checkers, tic-tac-toe). ♟️</li>
+      <li>Spreadsheets or tables of data.</li>
+      <li>Seating plans in a classroom or theater.</li>
+      <li>Representing images (each pixel as an element).</li>
+      <li>Mazes or maps. 🗺️</li>
+    </ul>
+
+    <p>
+      In short, if your data has both rows and columns, a 2-dimensional array is an excellent choice.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="1d-array.html">⬅ Back</a>
+      <a href="3d-array.html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

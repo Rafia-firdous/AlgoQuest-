@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Stack using Array</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Stack using Array</header>
+  <div class="container">
+
+    <h2>What is a Stack?</h2>
+    <p>
+      A <b>Stack</b> is a linear data structure that follows the <b>LIFO</b> (Last In, First Out) principle. 
+      The last element inserted is the first one to be removed — like a stack of plates 🍽️.
+    </p>
+
+    <h2>Stack Implementation Using Array</h2>
+    <p>
+      We use a fixed-size array to store elements. An integer variable <code>top</code> keeps track of the index of the most recent element.
+    </p>
+    <p class="analogy">
+      Think of it like a pile of books 📚. You can only add (push) or remove (pop) the top book.
+    </p>
+
+    <h2>Key Operations</h2>
+    <ul>
+      <li><b>push(value):</b> Adds an element to the stack (if not full).</li>
+      <li><b>pop():</b> Removes the top element (if not empty).</li>
+      <li><b>peek():</b> Returns the top element without removing it.</li>
+      <li><b>isFull() / isEmpty():</b> Checks stack state.</li>
+    </ul>
+
+    <h2>C++ Code Example</h2>
+    <pre>
+// C++ Example: Stack using Array
+#include &lt;iostream&gt;
+#define MAX_SIZE 5
+
+class Stack {
+private:
+    int arr[MAX_SIZE];
+    int top;
+
+public:
+    Stack() { top = -1; }
+
+    bool isFull() { return top == MAX_SIZE - 1; }
+    bool isEmpty() { return top == -1; }
+
+    void push(int value) {
+        if (isFull()) {
+            std::cout &lt;&lt; "Stack Overflow! Cannot push " &lt;&lt; value &lt;&lt; std::endl;
+            return;
+        }
+        top++;
+        arr[top] = value;
+        std::cout &lt;&lt; value &lt;&lt; " pushed to stack." &lt;&lt; std::endl;
+    }
+
+    int pop() {
+        if (isEmpty()) {
+            std::cout &lt;&lt; "Stack Underflow! Cannot pop." &lt;&lt; std::endl;
+            return -1;
+        }
+        int value = arr[top];
+        top--;
+        return value;
+    }
+
+    int peek() {
+        if (isEmpty()) {
+            std::cout &lt;&lt; "Stack is empty." &lt;&lt; std::endl;
+            return -1;
+        }
+        return arr[top];
+    }
+};
+
+int main() {
+    Stack myStack;
+
+    myStack.push(10);
+    myStack.push(20);
+    myStack.push(30);
+
+    std::cout &lt;&lt; "\nTop element is: " &lt;&lt; myStack.peek() &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "\n" &lt;&lt; myStack.pop() &lt;&lt; " popped from stack." &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "Top element is now: " &lt;&lt; myStack.peek() &lt;&lt; std::endl;
+
+    myStack.push(40);
+    myStack.push(50);
+    myStack.push(60); // Overflow
+
+    std::cout &lt;&lt; "\nPopping remaining elements:" &lt;&lt; std::endl;
+    while (!myStack.isEmpty()) {
+        std::cout &lt;&lt; myStack.pop() &lt;&lt; " popped from stack." &lt;&lt; std::endl;
+    }
+
+    myStack.pop(); // Underflow
+    return 0;
+}
+    </pre>
+
+    <h2>Explanation</h2>
+    <ul>
+      <li><b>Class Stack:</b> Encapsulates array <code>arr</code> and index <code>top</code>.</li>
+      <li><b>top = -1:</b> Stack is empty. <code>top = MAX_SIZE - 1</code> means full.</li>
+      <li><b>push:</b> Adds an element (if space available).</li>
+      <li><b>pop:</b> Removes the top element (if any).</li>
+      <li><b>peek:</b> Views the top element without removal.</li>
+    </ul>
+
+    <h2>Output of the Example</h2>
+    <pre>
+10 pushed to stack.
+20 pushed to stack.
+30 pushed to stack.
+
+Top element is: 30
+
+30 popped from stack.
+Top element is now: 20
+40 pushed to stack.
+50 pushed to stack.
+Stack Overflow! Cannot push 60
+
+Popping remaining elements:
+50 popped from stack.
+40 popped from stack.
+20 popped from stack.
+10 popped from stack.
+
+Stack Underflow! Cannot pop.
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+        <a href ="time [stack].html"> ⬅ back </a>
+      <a href="stack[linked list].html"> Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

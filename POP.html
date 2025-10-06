@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Stack Operation - Pop</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul, ol {
+      margin-left: 20px;
+    }
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Stack Operation - Pop</header>
+  <div class="container">
+
+    <h2>What is Pop?</h2>
+    <p>
+      The <b>pop</b> operation is the term for removing an element from a stack.  
+      Because a stack follows the <b>LIFO (Last-In, First-Out)</b> rule, you always remove the element from the very top.
+    </p>
+    <p class="analogy">Analogy: Think of a stack of plates 🥞. When you "pop" a plate, you take the one from the top of the pile. You can't take one from the bottom or middle.</p>
+
+    <h2>How Pop Works</h2>
+    <p>Here is a simple, step-by-step look at the process:</p>
+    <ol>
+      <li><b>Check if Empty:</b> If the stack is empty, you cannot perform a pop. This is called <b>Stack Underflow</b>.</li>
+      <li><b>Remove the Element:</b> If the stack is not empty, the top element is taken off.</li>
+      <li><b>Update the Top:</b> The stack updates its "top" pointer to the new top element.</li>
+    </ol>
+
+    <h2>A Quick Example</h2>
+    <p>Let's start with a full stack of three numbers:</p>
+    <pre>
+// Initial Stack:
+[ 30 ]  <-- Top
+[ 20 ]
+[ 10 ]
+
+pop(); 
+// Removes 30
+[ 20 ]  <-- Top
+[ 10 ]
+
+pop(); 
+// Removes 20
+[ 10 ]  <-- Top
+
+pop(); 
+// Removes 10
+[ ]  // Empty Stack
+
+pop(); 
+// ❌ Error: Stack Underflow
+    </pre>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="PUSH.html">⬅ Back </a>
+      <a href="time [stack].html">Next ➡</a>
+    </div>
+  </div>
+</body>
+</html>

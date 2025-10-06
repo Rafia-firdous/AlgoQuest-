@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Introduction to Graphs</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    ol {
+      margin-left: 20px;
+    }
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Introduction to Graphs</header>
+  <div class="container">
+    <h2>What is a Graph?</h2>
+    <p>A graph is a data structure used to represent relationships between objects. It's a way of modeling networks, whether it's a network of friends on social media, cities connected by roads, or web pages linked together. 🌐</p>
+
+    <h2>Basic Components</h2>
+    <ul>
+      <li><b>Vertices (or Nodes):</b> These are the individual objects or points in the graph. In a social network, a vertex would be a person's profile. 🟢</li>
+      <li><b>Edges (or Links):</b> These are the connections between the vertices. An edge represents the relationship between two nodes. On a social network, an edge would be a "friendship" connection. 🔗</li>
+    </ul>
+
+    <h2>Types of Graphs</h2>
+    <h3>Undirected vs. Directed Graphs</h3>
+    <ul>
+      <li><b>Undirected Graph:</b> The edges have no direction. The relationship is mutual. If A is connected to B, then B is connected to A (like a friendship on Facebook). ↔️</li>
+      <li><b>Directed Graph (Digraph):</b> The edges have a direction, represented by arrows. The relationship is one-way. If A has an edge pointing to B, it doesn't mean B has an edge pointing back to A (like following someone on Twitter). ➡️</li>
+    </ul>
+
+    <h3>Unweighted vs. Weighted Graphs</h3>
+    <ul>
+      <li><b>Unweighted Graph:</b> All edges are considered equal. The only thing that matters is whether a connection exists. ⚪</li>
+      <li><b>Weighted Graph:</b> Each edge is assigned a numerical weight or cost. This weight can represent distance, time, or cost. For example, in a graph of cities, the weight of an edge could be the distance in kilometers between two cities. 💰</li>
+    </ul>
+
+    <h2>What are Graphs Used For?</h2>
+    <p>Graphs are incredibly versatile and are used to model a wide variety of real-world problems, including:</p>
+    <ul>
+      <li><b>Social Networks:</b> Analyzing connections between people. 👥</li>
+      <li><b>Mapping and Navigation:</b> Finding the shortest route between two locations (like in Google Maps). 🗺️</li>
+      <li><b>The Internet:</b> Representing web pages as vertices and hyperlinks as edges. 🌐</li>
+      <li><b>Recommendation Engines:</b> Suggesting products or friends based on existing connections. 🎯</li>
+    </ul>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="undirected- graph.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

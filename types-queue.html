@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔗 Types of Queues</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>🔗 Types of Queues</header>
+  <div class="container">
+
+    <h2>Overview</h2>
+    <p>
+      A queue is a fundamental data structure that works on the <b>First-In, First-Out (FIFO)</b> principle. Variations of queues exist to suit different computational needs.
+    </p>
+
+    <h2>1. Simple Queue (Linear Queue)</h2>
+    <ul>
+      <li>Basic type of queue with a <b>front</b> and <b>rear</b>.</li>
+      <li><b>Insertion (Enqueue):</b> Added at the rear.</li>
+      <li><b>Deletion (Dequeue):</b> Removed from the front.</li>
+    </ul>
+    <p class="analogy">
+      Like a line at a ticket counter: first person in, first person served 🎟️.
+    </p>
+
+    <h2>2. Circular Queue</h2>
+    <ul>
+      <li>Also called a <b>Ring Buffer</b>. Solves wasted space in array-based queues.</li>
+      <li>Rear wraps around to the front, using empty spaces efficiently.</li>
+      <li>Applications: CPU scheduling, memory management.</li>
+    </ul>
+
+    <h2>3. Priority Queue</h2>
+    <ul>
+      <li>Each element has a priority; highest priority dequeued first.</li>
+      <li>Same-priority elements follow FIFO order.</li>
+      <li>Ascending: smallest element = highest priority.</li>
+      <li>Descending: largest element = highest priority.</li>
+      <li>Implemented using a <b>heap</b>.</li>
+      <li>Applications: OS task scheduling, networking, Dijkstra's algorithm.</li>
+    </ul>
+
+    <h2>4. Double-Ended Queue (Deque)</h2>
+    <ul>
+      <li>Insertion and deletion at both front and rear.</li>
+      <li>Can function as a queue (FIFO) or stack (LIFO).</li>
+      <li><b>Input-Restricted Deque:</b> Insert at one end only; delete at both ends.</li>
+      <li><b>Output-Restricted Deque:</b> Delete at one end only; insert at both ends.</li>
+    </ul>
+    <p class="analogy">
+      Think of a deque like a two-way street 🚦 — you can enter or exit from both ends.
+    </p>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      <a href="implement-queue.html">⬅ Back</a>
+      <a href="linear -queue.html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>

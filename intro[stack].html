@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📚 Introduction to Stack</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e003d;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #3a006b;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #2a004f;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #ffccff;
+      margin-top: 20px;
+    }
+
+    p, li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .analogy {
+      font-style: italic;
+      color: #d1b3ff;
+    }
+
+    pre {
+      background-color: #5c0099;
+      color: #f3e6ff;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #400080;
+      color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    table th, table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #666;
+    }
+
+    table th {
+      background: #5c0099;
+    }
+
+    /* Navigation Buttons */
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+    }
+
+    .navigation a {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      background: #5c0099;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .navigation a:hover {
+      background: #7a00cc;
+    }
+  </style>
+</head>
+<body>
+  <header>📚 Introduction to Stack</header>
+
+  <div class="container">
+    <h2>What Is a Stack?</h2>
+    <p>
+      A <b>stack</b> is a linear data structure that stores elements in a 
+      <b>Last In, First Out (LIFO)</b> manner.  
+      This means the last item added to the stack is the first one removed.  
+    </p>
+    <p class="analogy">
+      Think of it like a vertical container where you can only add or remove items from the top. 🥞
+    </p>
+
+    <h2>🔧 Key Operations</h2>
+    <ul>
+      <li><b>push(item):</b> Add an item to the top of the stack.</li>
+      <li><b>pop():</b> Remove the top item.</li>
+      <li><b>peek():</b> View the top item without removing it.</li>
+      <li><b>isEmpty():</b> Check if the stack is empty.</li>
+    </ul>
+
+    <h2>📚 Real-Life Examples</h2>
+    <table>
+      <tr>
+        <th>Example</th>
+        <th>Stack Behavior</th>
+      </tr>
+      <tr>
+        <td>Books on a shelf</td>
+        <td>Last book placed is the first taken off</td>
+      </tr>
+      <tr>
+        <td>Undo in MS Word</td>
+        <td>Last action undone first</td>
+      </tr>
+      <tr>
+        <td>Browser history</td>
+        <td>Last visited page is the first to go back to</td>
+      </tr>
+      <tr>
+        <td>Call stack in code</td>
+        <td>Last function called is the first to return</td>
+      </tr>
+    </table>
+
+    <h2>💻 Code Example (Python)</h2>
+    <pre>
+stack = []
+
+# Push items
+stack.append('Page 1')
+stack.append('Page 2')
+stack.append('Page 3')
+
+# Pop item
+print(stack.pop())  # Output: 'Page 3'
+
+# Peek at top
+print(stack[-1])    # Output: 'Page 2'
+    </pre>
+
+    <h2>Where Are Stacks Used?</h2>
+    <p>
+      Stacks are widely used in:
+    </p>
+    <ul>
+      <li>Recursion (function call stack)</li>
+      <li>Expression evaluation (like postfix/prefix)</li>
+      <li>Syntax parsing in compilers</li>
+      <li>Backtracking problems</li>
+    </ul>
+
+    <!-- Navigation Buttons -->
+    <div class="navigation">
+      
+      <a href="LIFO .html">Next ➡ </a>
+    </div>
+  </div>
+</body>
+</html>
